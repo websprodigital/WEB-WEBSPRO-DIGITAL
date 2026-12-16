@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Mengalihkan ke Webspro Digital...</title>
+  <script>
+    (function () {
+      var segs = window.location.pathname.split('/').filter(Boolean);
+      if (segs.length === 1 && segs[0].indexOf('.') === -1) {
+        window.location.replace('/?ref=' + encodeURIComponent(segs[0]));
+      } else {
+        window.location.replace('/');
+      }
+    })();
+  </script>
+</head>
+<body></body>
+</html>

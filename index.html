@@ -6051,6 +6051,9 @@ html, body, #websproMemberView, #appLayout, .main-wrapper {
     </form>
 
     <form id="popupRegisterForm" style="display:none">
+      <div id="popRegSponsorBanner" style="display:none;background:var(--sky-50);border:1.5px solid var(--sky-200);color:var(--sky-900);padding:10px 13px;border-radius:12px;font-size:13px;font-weight:600;margin-bottom:14px;">
+        🤝 Sponsor Referral Anda: <strong id="popRegSponsorName">Ismail Marzuki (@ismail)</strong>
+      </div>
       <div class="ws-alert-error" id="popRegError"></div>
       <div class="field">
         <label for="popRegName">Nama Lengkap *</label>
@@ -8014,6 +8017,30 @@ window.toggleFaq = function(headerEl) {
       }
     });
   }
+
+  // ---------- DETEKSI LINK REFERRAL (/username atau ?ref=username) ----------
+  function detectReferralFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    let ref = (params.get('ref') || '').trim();
+    if (!ref) {
+      const segs = window.location.pathname.split('/').filter(Boolean);
+      if (segs.length === 1 && !segs[0].includes('.')) {
+        ref = segs[0].trim();
+      }
+    }
+    if (ref) {
+      try { localStorage.setItem('webspro_referred_by', ref); } catch (e) {}
+      const banner = document.getElementById('popRegSponsorBanner');
+      const sponsorNameEl = document.getElementById('popRegSponsorName');
+      if (banner && sponsorNameEl) {
+        const sponsorAcc = typeof window.websproGetSponsorInfo === 'function' ? window.websproGetSponsorInfo(ref) : null;
+        sponsorNameEl.textContent = sponsorAcc ? `${sponsorAcc.fullName} (@${sponsorAcc.username})` : `@${ref}`;
+        banner.style.display = 'block';
+      }
+      openAuthModal('daftar');
+    }
+  }
+  setTimeout(detectReferralFromUrl, 120);
 
   if (popupRegisterForm) {
     popupRegisterForm.addEventListener('submit', (e) => {
@@ -11314,6 +11341,11 @@ window.websproAffiliateLogin = function(u, p) {
   return { ok: false, message: 'Username atau password salah. Gunakan Username: Ismail & Password: 123.' };
 };
 
+window.websproGetSponsorInfo = function(refQuery) {
+  const acc = getAccountByIdOrUsername(refQuery);
+  return acc || null;
+};
+
 window.websproAffiliateRegister = function(data) {
   const { name, username, password, email, phone, city } = data;
   if (!name || !username || !password || !email || !phone) {
@@ -11322,6 +11354,13 @@ window.websproAffiliateRegister = function(data) {
   if (getAccountByIdOrUsername(username)) {
     return { ok: false, message: `Username "@${username}" sudah terdaftar. Gunakan username lain.` };
   }
+  let sponsorAcc = null;
+  try {
+    const refSaved = localStorage.getItem('webspro_referred_by');
+    if (refSaved) sponsorAcc = getAccountByIdOrUsername(refSaved);
+  } catch (e) {}
+  if (!sponsorAcc) sponsorAcc = appState.profile;
+
   const today = new Date().toISOString().slice(0, 10);
   const newSeq = appState.members.length + 2;
   const newAffId = `AFF-${String(newSeq).padStart(3, '0')}`;
@@ -11335,10 +11374,10 @@ window.websproAffiliateRegister = function(data) {
     city: city || '-',
     nik: '-',
     address: city || '-',
-    uplineId: appState.profile.id,
-    uplineName: `${appState.profile.fullName} (@${appState.profile.username})`,
+    uplineId: sponsorAcc.id,
+    uplineName: `${sponsorAcc.fullName} (@${sponsorAcc.username})`,
     productId: '',
-    productName: 'Pendaftaran WBS Affiliate Mandiri',
+    productName: 'Pendaftaran WBS Affiliate via Link Referral',
     qtyBought: 0,
     joinDate: today,
     bank: '-',
