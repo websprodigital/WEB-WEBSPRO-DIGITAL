@@ -5027,6 +5027,14 @@ html, body, #websproMemberView, #appLayout, .main-wrapper {
   padding: 10px 12px !important;
 }
 
+/* Hide floating tooltip whenever sidebar is expanded */
+#appLayout:not(.sidebar-collapsed) ~ #navTooltip,
+#appLayout:not(.sidebar-collapsed) #navTooltip {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
 /* ---------- EYE ICON FOR PASSWORD INPUTS ---------- */
 .pw-eye-wrap {
   position: relative;
@@ -10483,6 +10491,11 @@ function initNavTooltips() {
   let hideTimer = null;
 
   function showTip(btn) {
+    const appEl = document.getElementById('appLayout');
+    if (!appEl || !appEl.classList.contains('sidebar-collapsed')) {
+      tooltipEl.classList.remove('visible');
+      return;
+    }
     clearTimeout(hideTimer);
     const title = btn.getAttribute('data-tip-title') || '';
     const desc = btn.getAttribute('data-tip-desc') || '';
@@ -11518,13 +11531,31 @@ document.addEventListener('DOMContentLoaded', () => {
   // Sidebar 3-line toggle
   const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
   const appLayoutEl = document.getElementById('appLayout');
+  function collapseSidebarOnMobile() {
+    if (window.innerWidth <= 768 && appLayoutEl && !appLayoutEl.classList.contains('sidebar-collapsed')) {
+      appLayoutEl.classList.add('sidebar-collapsed');
+      const lbl = sidebarToggleBtn ? sidebarToggleBtn.querySelector('.sidebar-toggle-label') : null;
+      if (lbl) lbl.textContent = 'Besarkan Menu';
+      const tip = document.getElementById('navTooltip');
+      if (tip) tip.classList.remove('visible');
+    }
+  }
   if (sidebarToggleBtn && appLayoutEl) {
     sidebarToggleBtn.addEventListener('click', () => {
       const collapsed = appLayoutEl.classList.toggle('sidebar-collapsed');
       const lbl = sidebarToggleBtn.querySelector('.sidebar-toggle-label');
       if (lbl) lbl.textContent = collapsed ? 'Besarkan Menu' : 'Kecilkan Menu';
+      if (!collapsed) {
+        const tip = document.getElementById('navTooltip');
+        if (tip) tip.classList.remove('visible');
+      }
     });
   }
+  document.querySelectorAll('.sidebar-nav .nav-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      collapseSidebarOnMobile();
+    });
+  });
 
   // Collapsed sidebar profile card click opens modal
   const sidebarProfileCard = document.getElementById('sidebarProfileCard');
@@ -11549,6 +11580,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btnOpenProfilMember.addEventListener('click', (e) => {
       e.stopPropagation();
       switchSection('sec-profile');
+      collapseSidebarOnMobile();
     });
   }
   if (sidebarProfileCard) {
