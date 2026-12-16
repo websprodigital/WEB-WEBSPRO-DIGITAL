@@ -4831,6 +4831,7 @@ a {
 }
 
 
+
 html, body, #websproMemberView, #appLayout, .main-wrapper {
   background: var(--grad-main) !important;
   background-attachment: fixed !important;
@@ -4839,8 +4840,350 @@ html, body, #websproMemberView, #appLayout, .main-wrapper {
   border: 1px solid rgba(255, 255, 255, 0.28) !important;
   box-shadow: 0 18px 45px rgba(5, 108, 165, 0.35) !important;
 }
-.stat-card, .card, .app-header {
+.stat-card, .card, .card-panel, .app-header {
   box-shadow: 0 14px 34px rgba(5, 108, 165, 0.18) !important;
+}
+
+/* ---------- EXPANDABLE / COLLAPSIBLE SIDEBAR ---------- */
+:root {
+  --sidebar-width: 260px;
+}
+#appLayout.sidebar-collapsed {
+  --sidebar-width: 78px;
+}
+.left-sidebar {
+  width: var(--sidebar-width) !important;
+  transition: width 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.main-wrapper {
+  margin-left: var(--sidebar-width) !important;
+  transition: margin-left 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sidebar-brand {
+  width: 100%;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.brand-full-text {
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: opacity 0.2s, width 0.2s;
+}
+#appLayout.sidebar-collapsed .brand-full-text {
+  display: none;
+}
+
+/* 3-Line Hamburger Toggle Below WP */
+.sidebar-toggle-row {
+  padding: 6px 14px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+.sidebar-toggle-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.sidebar-toggle-btn:hover {
+  background: rgba(255,255,255,0.2);
+}
+#appLayout.sidebar-collapsed .sidebar-toggle-row {
+  padding: 6px 12px 10px;
+}
+#appLayout.sidebar-collapsed .sidebar-toggle-btn {
+  justify-content: center;
+  padding: 9px 0;
+}
+#appLayout.sidebar-collapsed .sidebar-toggle-label {
+  display: none;
+}
+
+/* PROFIL WBS AFFILIATE Card in Sidebar */
+.sidebar-profile-card {
+  margin: 10px 12px 6px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.2s;
+}
+.spc-title {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #bae6fd;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.spc-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.spc-avatar {
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px;
+  font-size: 0.95rem !important;
+  border: 2px solid rgba(255,255,255,0.85);
+}
+.spc-info {
+  min-width: 0;
+  flex: 1;
+}
+.spc-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.spc-btn {
+  margin-top: 5px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.spc-btn:hover {
+  background: #fff;
+  color: var(--blue-800);
+}
+#appLayout.sidebar-collapsed .sidebar-profile-card {
+  margin: 8px 10px 4px;
+  padding: 8px;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+}
+#appLayout.sidebar-collapsed .spc-title,
+#appLayout.sidebar-collapsed .spc-info {
+  display: none;
+}
+
+/* Sidebar Nav Items with Labels */
+.sidebar-nav {
+  padding: 8px 12px !important;
+  align-items: stretch !important;
+  gap: 4px !important;
+}
+.sidebar-nav .nav-item,
+.sidebar-footer .nav-item {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 44px;
+  padding: 9px 12px !important;
+  justify-content: flex-start !important;
+  gap: 12px;
+  border-radius: 12px !important;
+}
+.nav-label {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+#appLayout.sidebar-collapsed .sidebar-nav {
+  padding: 8px 10px !important;
+  align-items: center !important;
+}
+#appLayout.sidebar-collapsed .sidebar-nav .nav-item,
+#appLayout.sidebar-collapsed .sidebar-footer .nav-item {
+  width: 48px !important;
+  height: 46px !important;
+  padding: 0 !important;
+  justify-content: center !important;
+}
+#appLayout.sidebar-collapsed .nav-label {
+  display: none;
+}
+.sidebar-footer {
+  padding: 10px 12px !important;
+}
+
+/* ---------- EYE ICON FOR PASSWORD INPUTS ---------- */
+.pw-eye-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.pw-eye-wrap input {
+  padding-right: 42px !important;
+  width: 100%;
+}
+.pw-eye-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #64748b;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border-radius: 6px;
+}
+.pw-eye-btn:hover {
+  color: #0284c7;
+  background: #f0f9ff;
+}
+
+/* ---------- ANIMATED CHECKMARK MOTION ---------- */
+.motion-check-wrap {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 16px;
+}
+.motion-check-svg {
+  width: 84px;
+  height: 84px;
+  display: block;
+}
+.motion-check-circle {
+  stroke: #10b981;
+  stroke-width: 4;
+  fill: #ecfdf5;
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  animation: drawCircle 0.55s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+.motion-check-tick {
+  stroke: #059669;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: drawTick 0.4s 0.4s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+@keyframes drawCircle {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes drawTick {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ---------- ALAT PROMOSI DIGITAL GRID ---------- */
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 20px;
+  margin-top: 16px;
+}
+.promo-card {
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--blue-100);
+  box-shadow: 0 12px 30px rgba(5, 108, 165, 0.14);
+  display: flex;
+  flex-direction: column;
+}
+.promo-poster {
+  padding: 22px 20px;
+  color: #fff;
+  position: relative;
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.promo-poster-badge {
+  display: inline-block;
+  align-self: flex-start;
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.35);
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.promo-poster h4 {
+  margin: 10px 0 6px;
+  font-size: 1.18rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #fff;
+}
+.promo-poster p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.92);
+  line-height: 1.45;
+}
+.promo-poster-footer {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(255,255,255,0.35);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+.promo-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.promo-caption-box {
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.78rem;
+  color: var(--slate-700);
+  line-height: 1.45;
+  white-space: pre-line;
+  max-height: 110px;
+  overflow-y: auto;
+}
+.promo-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: auto;
+}
+.promo-actions .btn-dl-full {
+  grid-column: 1 / -1;
+}
+@media (max-width: 768px) {
+  :root { --sidebar-width: 230px; }
+  #appLayout.sidebar-collapsed { --sidebar-width: 62px; }
 }
 
   </style>
@@ -5674,7 +6017,6 @@ html, body, #websproMemberView, #appLayout, .main-wrapper {
       <button type="button" class="ws-auth-tab" id="tabBtnDaftar">Daftar WBS Affiliate</button>
     </div>
 
-    <!-- FORM LOGIN WBS AFFILIATE -->
     <form id="popupLoginForm">
       <div class="ws-alert-error" id="popLoginError"></div>
       <div class="field">
@@ -5700,7 +6042,6 @@ html, body, #websproMemberView, #appLayout, .main-wrapper {
       </p>
     </form>
 
-    <!-- FORM DAFTAR WBS AFFILIATE -->
     <form id="popupRegisterForm" style="display:none">
       <div class="ws-alert-error" id="popRegError"></div>
       <div class="field">
@@ -5825,9 +6166,9 @@ html, body, #websproMemberView, #appLayout, .main-wrapper {
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                 <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
               </svg>
-              <div style="position:relative;display:flex;align-items:center;">
-                  <input type="password" id="loginPassword" placeholder="••••••••" required style="padding-right:42px;width:100%;" />
-                  <button type="button" id="toggleMemberLoginPw" aria-label="Lihat atau sembunyikan password" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:transparent;border:none;cursor:pointer;color:#64748b;display:grid;place-items:center;padding:4px;">
+              <div class="pw-eye-wrap">
+                  <input type="password" id="loginPassword" placeholder="••••••••" required />
+                  <button type="button" id="toggleMemberLoginPw" class="pw-eye-btn" aria-label="Lihat atau sembunyikan password">
                     <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                     <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
                   </button>
@@ -5871,47 +6212,77 @@ html, body, #websproMemberView, #appLayout, .main-wrapper {
           7. Profil Member" -->
     <aside id="leftSidebar" class="left-sidebar" aria-label="Menu Samping">
 
-      <!-- Logo -->
+      <!-- Logo WP -->
       <div class="sidebar-brand">
         <div class="brand-logo-circle" id="brandLogoBtn" tabindex="0" data-tip-title="WEBSPRO AFFILIATE DIGITAL" data-tip-desc="Portal resmi reseller &amp; affiliate jasa digital">WP</div>
+        <span class="brand-full-text">WEBSPRO DIGITAL</span>
       </div>
 
-      <!-- Menu samping: ikon selalu tampil (desktop &amp; HP). Sentuh / arahkan kursor untuk melihat keterangan menu -->
+      <!-- Garis 3 Toggle Kecilkan / Besarkan Menu -->
+      <div class="sidebar-toggle-row">
+        <button type="button" id="sidebarToggleBtn" class="sidebar-toggle-btn" title="Kecilkan / Besarkan Menu" aria-label="Kecilkan atau Besarkan Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <span class="sidebar-toggle-label">Kecilkan Menu</span>
+        </button>
+      </div>
+
+      <!-- PROFIL WBS AFFILIATE (Di atas Dashboard Utama) -->
+      <div class="sidebar-profile-card" id="sidebarProfileCard">
+        <div class="spc-title">PROFIL WBS AFFILIATE</div>
+        <div class="spc-row">
+          <div class="avatar-circle profile-avatar-display spc-avatar" id="sidebarAvatarDisplay">IM</div>
+          <div class="spc-info">
+            <div class="spc-name profile-user-name" id="sidebarProfileName">Ismail Marzuki</div>
+            <button type="button" class="spc-btn" id="btnOpenProfilMember">Lihat Profil Member</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu Samping -->
       <nav class="sidebar-nav">
         <button type="button" class="nav-item active" data-target="sec-dashboard" data-tip-title="Dashboard Utama" data-tip-desc="Ringkasan omset, bonus 3 generasi &amp; statistik akun Anda" aria-label="Dashboard Utama">
-          <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+          <span class="nav-label">Dashboard Utama</span>
         </button>
         <button type="button" class="nav-item" data-target="sec-products" data-tip-title="Lihat Produk" data-tip-desc="Katalog Web Development &amp; Digital Ads serta spesifikasi paket" aria-label="Lihat Produk">
-          <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+          <span class="nav-label">Lihat Produk</span>
         </button>
-        <button type="button" class="nav-item" data-target="sec-testimonials-portfolio" data-tip-title="Testimoni & Portofolio" data-tip-desc="Testimoni kepuasan klien &amp; galeri hasil portofolio produk" aria-label="Testimoni dan Portofolio Produk">
-          <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        <button type="button" class="nav-item" data-target="sec-testimonials-portfolio" data-tip-title="Alat Promosi Digital" data-tip-desc="Desain promosi otomatis siap share ke sosial media &amp; konsumen" aria-label="Alat Promosi Digital">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+          <span class="nav-label">Alat Promosi Digital</span>
         </button>
         <button type="button" class="nav-item" data-target="sec-sales" data-tip-title="Input Penjualan" data-tip-desc="Catat transaksi order klien &amp; hitung komisi 3 generasi instan" aria-label="Input Penjualan">
-          <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          <span class="nav-label">Input Penjualan</span>
         </button>
         <button type="button" class="nav-item" data-target="sec-add-affiliate" data-tip-title="Tambah Sales Affiliate" data-tip-desc="Daftarkan mitra tim Sales Affiliate baru tanpa harus membeli produk" aria-label="Tambah Sales Affiliate">
-          <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+          <span class="nav-label">Tambah Sales Affiliate</span>
         </button>
-
-        <button type="button" class="nav-item" data-target="sec-members" data-tip-title="Data Sales Affiliate (Generasi 1-3)" data-tip-desc="Daftar tim Sales Affiliate binaan Generasi 1 sampai Generasi 3" aria-label="Data Sales Affiliate (Generasi 1-3)">
-          <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-        </button>
-        <button type="button" class="nav-item" data-target="sec-network" data-tip-title="Jaringan Sales Affiliate" data-tip-desc="Bagan pohon jaringan Sales Affiliate berjenjang 3 generasi" aria-label="Jaringan Sales Affiliate">
-          <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"></circle><line x1="12" y1="8" x2="12" y2="14"></line><path d="M5 19v-2a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v2"></path><circle cx="5" cy="19" r="2"></circle><circle cx="12" cy="19" r="2"></circle><circle cx="19" cy="19" r="2"></circle></svg>
+        <button type="button" class="nav-item" data-target="sec-network" data-tip-title="Jaringan Sales Affiliate" data-tip-desc="Bagan pohon jaringan &amp; data Sales Affiliate Generasi 1-3" aria-label="Jaringan Sales Affiliate">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"></circle><line x1="12" y1="8" x2="12" y2="14"></line><path d="M5 19v-2a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v2"></path><circle cx="5" cy="19" r="2"></circle><circle cx="12" cy="19" r="2"></circle><circle cx="19" cy="19" r="2"></circle></svg>
+          <span class="nav-label">Jaringan Sales Affiliate</span>
         </button>
         <button type="button" class="nav-item" data-target="sec-bonus" data-tip-title="Rekapan Bonus" data-tip-desc="Rincian bonus 20% | 5% | 5%, omset per produk &amp; penarikan" aria-label="Rekapan Bonus">
-          <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line><path d="M16 14h2"></path></svg>
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line><path d="M16 14h2"></path></svg>
+          <span class="nav-label">Rekapan Bonus</span>
         </button>
-        <button type="button" class="nav-item" data-target="sec-profile" data-tip-title="Profil Sales Affiliate" data-tip-desc="Data pribadi, foto profil, rekening bank &amp; link referral" aria-label="Profil Sales Affiliate">
-          <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        <button type="button" class="nav-item" data-target="sec-profile" data-tip-title="Profil WBS Affiliate" data-tip-desc="Keamanan kredensial, link referral &amp; pengaturan akun" aria-label="Profil WBS Affiliate">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span class="nav-label">Profil WBS Affiliate</span>
         </button>
       </nav>
 
       <!-- Logout -->
       <div class="sidebar-footer">
         <button type="button" id="btnLogout" class="nav-item" data-tip-title="Keluar (Logout)" data-tip-desc="Tutup sesi login pada perangkat ini" aria-label="Keluar (Logout)">
-          <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span class="nav-label">Keluar (Logout)</span>
         </button>
       </div>
 
@@ -6107,23 +6478,23 @@ html, body, #websproMemberView, #appLayout, .main-wrapper {
           <div class="card-panel">
             <div class="card-header">
               <div class="card-title">
-                <div class="card-title-icon">⭐</div>
+                <div class="card-title-icon">🎨</div>
                 <div>
-                  <h3>Testimoni &amp; Portofolio Produk</h3>
-                  <p>Kumpulan testimoni kepuasan klien serta portofolio nyata pembuatan website dan kampanye Digital Ads Marketing</p>
+                  <h3>Alat Promosi Digital</h3>
+                  <p>Desain materi promosi otomatis dengan link referral pribadi Anda — tinggal share ke sosial media atau konsumen</p>
                 </div>
               </div>
-              <div class="gen-tabs" id="tpFilterTabs">
-                <button type="button" class="gen-tab-btn active" data-tpfilter="all">Semua Showcase</button>
-                <button type="button" class="gen-tab-btn" data-tpfilter="testimonials">🌟 Testimoni Klien</button>
-                <button type="button" class="gen-tab-btn" data-tpfilter="web-dev">🌐 Portofolio Website</button>
-                <button type="button" class="gen-tab-btn" data-tpfilter="digital-ads">🎯 Portofolio Digital Ads &amp; Sosmed</button>
+              <div class="gen-tabs" id="promoFilterTabs">
+                <button type="button" class="gen-tab-btn active" data-pcat="all">Semua Desain</button>
+                <button type="button" class="gen-tab-btn" data-pcat="web">🌐 Jasa Web Development</button>
+                <button type="button" class="gen-tab-btn" data-pcat="ads">🎯 Digital Ads &amp; Sosmed</button>
+                <button type="button" class="gen-tab-btn" data-pcat="auto">⚡ Otomasi &amp; Affiliate</button>
               </div>
             </div>
-            <p class="catalog-hint">💡 Klik salah satu kartu portofolio mana pun untuk melihat popup detail fitur, metrik pencapaian, dan ringkasan pengerjaan proyek.</p>
+            <p class="catalog-hint">💡 Setiap desain &amp; caption di bawah ini sudah otomatis menyematkan Nama, WhatsApp, dan Link Referral Anda. Klik <strong>Share WhatsApp</strong>, <strong>Salin Caption</strong>, atau <strong>Download Poster PNG</strong>.</p>
           </div>
 
-          <div id="tpShowcaseContainer"></div>
+          <div id="promoToolsContainer" class="promo-grid"></div>
         </section>
 
         <!-- ====================================================================
@@ -6604,70 +6975,9 @@ html, body, #websproMemberView, #appLayout, .main-wrapper {
         <!-- ====================================================================
              SECTION 4: DATA SALES AFFILIATE (GENERASI 1 SAMPAI 3)
              ==================================================================== -->
-        <section id="sec-members" class="view-section">
-          <div class="card-panel">
-            
-            <div class="card-header">
-              <div class="card-title">
-                <div class="card-title-icon">👥</div>
-                <div>
-                  <h3>Data Sales Affiliate (Generasi 1 sampai 3)</h3>
-                  <p>Daftar seluruh tim Sales Affiliate binaan aktif dalam jaringan berjenjang Anda</p>
-                </div>
-              </div>
-
-              <!-- Filter Tabs Generasi -->
-              <div class="gen-tabs" id="memberFilterTabs">
-                <button type="button" class="gen-tab-btn active" data-filter="all">
-                  Semua Sales Affiliate (<span id="countAllMembers">0</span>)
-                </button>
-                <button type="button" class="gen-tab-btn" data-filter="1">
-                  Generasi 1 - 20% (<span id="countG1Members">0</span>)
-                </button>
-                <button type="button" class="gen-tab-btn" data-filter="2">
-                  Generasi 2 - 5% (<span id="countG2Members">0</span>)
-                </button>
-                <button type="button" class="gen-tab-btn" data-filter="3">
-                  Generasi 3 - 5% (<span id="countG3Members">0</span>)
-                </button>
-              </div>
-            </div>
-
-            <!-- Search Bar -->
-            <div style="margin-bottom: 20px;">
-              <input type="text" id="searchMemberInput" class="form-input form-input-plain" placeholder="Cari nama Sales Affiliate, username, ID, kota, email, atau sponsor..." />
-            </div>
-
-            <!-- Tabel Data Member -->
-            <div class="table-responsive">
-              <table class="blue-table">
-                <thead>
-                  <tr>
-                    <th>No / ID Sales Affiliate</th>
-                    <th>Nama &amp; Username</th>
-                    <th>Tingkat Generasi</th>
-                    <th>Sponsor / Upline</th>
-                    <th>Kontak WhatsApp</th>
-                    <th>Produk / Layanan</th>
-                    <th>Tanggal Join</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody id="membersTableBody">
-                  <!-- Diisi otomatis oleh JavaScript -->
-                </tbody>
-              </table>
-            </div>
-
-          </div>
-        </section>
-
-        <!-- ====================================================================
-             SECTION 5: JARINGAN MEMBER (GENEALOGY TREE)
-             ==================================================================== -->
         <section id="sec-network" class="view-section">
-          <div class="card-panel">
-            
+          <!-- BAGIAN ATAS: Jaringan Sales Affiliate (Genealogy Tree 3 Generasi) -->
+          <div class="card-panel" style="margin-bottom: 24px;">
             <div class="card-header">
               <div class="card-title">
                 <div class="card-title-icon">🌳</div>
@@ -6688,7 +6998,57 @@ html, body, #websproMemberView, #appLayout, .main-wrapper {
             <div class="tree-container" id="genealogyTreeContainer">
               <!-- Diisi otomatis oleh JavaScript -->
             </div>
+          </div>
 
+          <!-- BAGIAN BAWAH: Data Sales Affiliate (Generasi 1 sampai 3) -->
+          <div class="card-panel">
+            <div class="card-header">
+              <div class="card-title">
+                <div class="card-title-icon">👥</div>
+                <div>
+                  <h3>Data Sales Affiliate (Generasi 1 sampai 3)</h3>
+                  <p>Daftar seluruh tim Sales Affiliate binaan aktif dalam jaringan berjenjang Anda</p>
+                </div>
+              </div>
+
+              <div class="gen-tabs" id="memberFilterTabs">
+                <button type="button" class="gen-tab-btn active" data-filter="all">
+                  Semua Sales Affiliate (<span id="countAllMembers">0</span>)
+                </button>
+                <button type="button" class="gen-tab-btn" data-filter="1">
+                  Generasi 1 - 20% (<span id="countG1Members">0</span>)
+                </button>
+                <button type="button" class="gen-tab-btn" data-filter="2">
+                  Generasi 2 - 5% (<span id="countG2Members">0</span>)
+                </button>
+                <button type="button" class="gen-tab-btn" data-filter="3">
+                  Generasi 3 - 5% (<span id="countG3Members">0</span>)
+                </button>
+              </div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+              <input type="text" id="searchMemberInput" class="form-input form-input-plain" placeholder="Cari nama Sales Affiliate, username, ID, kota, email, atau sponsor..." />
+            </div>
+
+            <div class="table-responsive">
+              <table class="blue-table">
+                <thead>
+                  <tr>
+                    <th>No / ID Sales Affiliate</th>
+                    <th>Nama &amp; Username</th>
+                    <th>Tingkat Generasi</th>
+                    <th>Sponsor / Upline</th>
+                    <th>Kontak WhatsApp</th>
+                    <th>Produk / Layanan</th>
+                    <th>Tanggal Join</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="membersTableBody">
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
 
@@ -6988,10 +7348,30 @@ html, body, #websproMemberView, #appLayout, .main-wrapper {
               </form>
             </div>
 
-            <!-- Panel Kanan: Referral Link & Keamanan -->
+            <!-- Panel Kanan: Keamanan Kredensial (Atas) & Link Referral (Bawah) -->
             <div>
-              
-              <!-- Link Referral Pribadi -->
+              <!-- Keamanan Kredensial (DI ATAS) -->
+              <div class="card-panel">
+                <div class="card-header">
+                  <div class="card-title">
+                    <div class="card-title-icon">🔒</div>
+                    <div>
+                      <h3>Keamanan Kredensial</h3>
+                      <p>Kelola password login dan keamanan akun Anda</p>
+                    </div>
+                  </div>
+                </div>
+
+                <p style="font-size: 0.84rem; color: var(--slate-600); margin: 0 0 16px;">
+                  Pastikan password akun Anda kuat dan tidak dibagikan kepada orang lain.
+                </p>
+
+                <button type="button" id="btnOpenChangePassword" class="btn-secondary" style="width: 100%; justify-content: center;">
+                  Ubah Password Login &amp; Transaksi
+                </button>
+              </div>
+
+              <!-- Link Referral Affiliate Pribadi (DI BAWAHNYA) -->
               <div class="card-panel">
                 <div class="card-header">
                   <div class="card-title">
@@ -7016,27 +7396,6 @@ html, body, #websproMemberView, #appLayout, .main-wrapper {
                 <p style="font-size: 0.78rem; color: var(--slate-500); line-height: 1.5; margin: 0;">
                   Setiap calon Sales Affiliate yang mendaftar melalui link ini akan otomatis terdaftar sebagai tim <strong>Generasi 1</strong> Anda.
                 </p>
-              </div>
-
-              <!-- Keamanan Akun & Ubah Password -->
-              <div class="card-panel">
-                <div class="card-header">
-                  <div class="card-title">
-                    <div class="card-title-icon">🔒</div>
-                    <div>
-                      <h3>Keamanan Kredensial</h3>
-                      <p>Kelola password login dan keamanan akun Anda</p>
-                    </div>
-                  </div>
-                </div>
-
-                <p style="font-size: 0.84rem; color: var(--slate-600); margin: 0 0 16px;">
-                  Pastikan password akun Anda kuat dan tidak dibagikan kepada orang lain.
-                </p>
-
-                <button type="button" id="btnOpenChangePassword" class="btn-secondary" style="width: 100%; justify-content: center;">
-                  Ubah Password Login &amp; Transaksi
-                </button>
               </div>
 
               <!-- Reset Data Sistem Demo -->
@@ -7111,11 +7470,23 @@ html, body, #websproMemberView, #appLayout, .main-wrapper {
         <div class="modal-body">
           <div class="form-group">
             <label class="form-label" for="pwOldInput">Password Lama</label>
-            <input type="password" id="pwOldInput" class="form-input form-input-plain" placeholder="Masukkan password saat ini" required />
+            <div class="pw-eye-wrap">
+              <input type="password" id="pwOldInput" class="form-input form-input-plain" placeholder="Masukkan password saat ini" required />
+              <button type="button" class="pw-eye-btn js-toggle-pw" data-target="pwOldInput" aria-label="Lihat atau sembunyikan password">
+                <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </div>
           </div>
           <div class="form-group">
             <label class="form-label" for="pwNewInput">Password Baru</label>
-            <input type="password" id="pwNewInput" class="form-input form-input-plain" placeholder="Minimal 5 karakter" required />
+            <div class="pw-eye-wrap">
+              <input type="password" id="pwNewInput" class="form-input form-input-plain" placeholder="Minimal 5 karakter" required />
+              <button type="button" class="pw-eye-btn js-toggle-pw" data-target="pwNewInput" aria-label="Lihat atau sembunyikan password">
+                <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </div>
           </div>
         </div>
         <div class="modal-footer">
@@ -7177,6 +7548,136 @@ html, body, #websproMemberView, #appLayout, .main-wrapper {
   <!-- JAVASCRIPT TERINTEGRASI -->
     <!-- JAVASCRIPT TERINTEGRASI LANGSUNG (100% BEBAS DARI ERROR COR/CONTENT:// PADA CHROME) -->
   
+
+
+  <!-- MODAL: LIHAT PROFIL MEMBER (PROFIL WBS AFFILIATE) -->
+  <div id="modalProfilMember" class="modal-overlay">
+    <div class="modal-dialog" style="max-width: 680px; max-height: 92vh; overflow-y: auto;">
+      <div class="modal-header">
+        <h3>Profil Member WBS Affiliate</h3>
+        <button type="button" class="modal-close-btn" onclick="closeModal('modalProfilMember')">✕</button>
+      </div>
+      <form id="formProfilMemberModal">
+        <div class="modal-body">
+          <!-- Foto Profil (maksimal 1 GB) -->
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:16px;background:var(--grad-soft-blue);border-radius:14px;border:1.5px solid var(--blue-200);margin-bottom:18px;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div class="avatar-circle profile-avatar-display" id="modalProfAvatarDisplay" style="width:68px;height:68px;font-size:1.5rem;border:3px solid #fff;box-shadow:0 4px 14px rgba(2,132,199,0.25);">IM</div>
+              <div>
+                <div style="font-weight:800;font-size:1.05rem;color:var(--blue-900);" id="modalProfHeaderName">Ismail Marzuki</div>
+                <div style="font-size:0.8rem;color:var(--blue-700);font-weight:700;" id="modalProfHeaderUser">@ismail</div>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <label for="modalProfPhotoInput" class="btn-secondary" style="cursor:pointer;padding:8px 14px;font-size:0.8rem;font-weight:700;">
+                📷 Ganti Foto Profil
+              </label>
+              <input type="file" id="modalProfPhotoInput" accept="image/*" style="display:none;" />
+              <div style="font-size:0.72rem;color:var(--slate-500);margin-top:4px;">Maksimal 1 GB</div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div class="form-group">
+              <label class="form-label" for="modalProfFullName">Profil Nama Terkunci sesuai KTP</label>
+              <input type="text" id="modalProfFullName" class="form-input form-input-plain" readonly style="background:var(--slate-100);color:var(--slate-500);cursor:not-allowed;" />
+              <small style="color:var(--slate-500);font-size:0.72rem;">(Kartu Tanda Penduduk) ketika daftar</small>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="modalProfNik">Nomor NIK</label>
+              <input type="text" id="modalProfNik" class="form-input form-input-plain" readonly style="background:var(--slate-100);color:var(--slate-500);font-family:monospace;cursor:not-allowed;" />
+              <small style="color:var(--slate-500);font-size:0.72rem;">(Terkunci) ketika daftar</small>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div class="form-group">
+              <label class="form-label" for="modalProfPhone">Nomor Whatsapp <span style="color:#0284c7;font-size:0.72rem;">(Bisa di Rubah)</span></label>
+              <input type="text" id="modalProfPhone" class="form-input form-input-plain" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="modalProfEmail">Email <span style="color:#0284c7;font-size:0.72rem;">(Bisa di Rubah)</span></label>
+              <input type="email" id="modalProfEmail" class="form-input form-input-plain" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="modalProfAddress">Alamat Lengkap <span style="color:#0284c7;font-size:0.72rem;">(Bisa di Rubah)</span></label>
+            <textarea id="modalProfAddress" class="form-input form-input-plain" rows="2" placeholder="Masukkan alamat lengkap Anda"></textarea>
+          </div>
+
+          <hr style="border:none;border-top:1.5px solid var(--blue-100);margin:18px 0 14px;" />
+          <h4 style="margin:0 0 4px;font-size:1rem;color:var(--blue-900);">Data Nomor Rekening Bonus</h4>
+          <p style="margin:0 0 14px;font-size:0.8rem;color:var(--slate-500);">Data rekening untuk pembayaran bonus penjualan secara otomatis (1x24 jam)</p>
+
+          <div class="form-group">
+            <label class="form-label" for="modalProfHolder">Nama Pemilik Rekening</label>
+            <input type="text" id="modalProfHolder" class="form-input form-input-plain" readonly style="background:var(--slate-100);color:var(--slate-500);cursor:not-allowed;" />
+            <small style="color:var(--slate-500);font-size:0.72rem;">(Terkunci) di isi ketika daftar</small>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div class="form-group">
+              <label class="form-label" for="modalProfBank">Nama Bank</label>
+              <input type="text" id="modalProfBank" class="form-input form-input-plain" readonly style="background:var(--slate-100);color:var(--slate-500);cursor:not-allowed;" />
+              <small style="color:var(--slate-500);font-size:0.72rem;">(Terkunci) di isi ketika daftar</small>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="modalProfRekening">Nomor Rekening</label>
+              <input type="text" id="modalProfRekening" class="form-input form-input-plain" readonly style="background:var(--slate-100);color:var(--slate-500);font-family:monospace;cursor:not-allowed;" />
+              <small style="color:var(--slate-500);font-size:0.72rem;">(Terkunci) di isi ketika daftar</small>
+            </div>
+          </div>
+
+          <hr style="border:none;border-top:1.5px solid var(--blue-100);margin:18px 0 14px;" />
+          <h4 style="margin:0 0 4px;font-size:1rem;color:var(--blue-900);">Rubah Password Login Anda</h4>
+          <p style="margin:0 0 14px;font-size:0.8rem;color:var(--slate-500);">Silahkan bisa mengganti atau merubah password, untuk keamanan login</p>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div class="form-group">
+              <label class="form-label" for="modalProfOldPw">Masukan Password Lama</label>
+              <div class="pw-eye-wrap">
+                <input type="password" id="modalProfOldPw" class="form-input form-input-plain" placeholder="Password lama (opsional)" />
+                <button type="button" class="pw-eye-btn js-toggle-pw" data-target="modalProfOldPw" aria-label="Lihat atau sembunyikan password">
+                  <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="modalProfNewPw">Masukan Password Baru</label>
+              <div class="pw-eye-wrap">
+                <input type="password" id="modalProfNewPw" class="form-input form-input-plain" placeholder="Password baru (opsional)" />
+                <button type="button" class="pw-eye-btn js-toggle-pw" data-target="modalProfNewPw" aria-label="Lihat atau sembunyikan password">
+                  <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer" style="display:flex;justify-content:space-between;align-items:center;">
+          <button type="button" class="btn-secondary" onclick="closeModal('modalProfilMember')">Tutup</button>
+          <button type="submit" class="btn-primary" style="width:auto;">Simpan Perubahan Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: POP UP SUKSES PERUBAHAN PROFIL (ICON CENTANG MOTION) -->
+  <div id="modalProfileSuccess" class="modal-overlay">
+    <div class="modal-dialog" style="max-width: 400px; text-align: center; padding: 34px 26px;">
+      <div class="motion-check-wrap" id="motionCheckWrap">
+        <svg class="motion-check-svg" viewBox="0 0 52 52">
+          <circle class="motion-check-circle" cx="26" cy="26" r="24" />
+          <path class="motion-check-tick" d="M14 27l7 7 16-16" />
+        </svg>
+      </div>
+      <h3 style="margin:0 0 10px;font-size:1.25rem;color:var(--blue-900);font-weight:800;">Selamat Data Kamu Sudah Dirubah</h3>
+      <p style="margin:0 0 22px;font-size:0.86rem;color:var(--slate-500);">Perubahan profil Anda telah tersimpan dengan aman di sistem WBS Affiliate Digital.</p>
+      <button type="button" class="btn-primary" style="width:100%;justify-content:center;" onclick="closeModal('modalProfileSuccess')">OK, Mengerti</button>
+    </div>
+  </div>
 
 </div>
 
@@ -7456,7 +7957,6 @@ window.toggleFaq = function(headerEl) {
     }
   });
 
-  // Eye Icon Toggle for Password Fields
   function bindPwToggle(btnId, inputId) {
     const btn = document.getElementById(btnId);
     const inp = document.getElementById(inputId);
@@ -7473,7 +7973,6 @@ window.toggleFaq = function(headerEl) {
   bindPwToggle('togglePopLoginPw', 'popLoginPassword');
   bindPwToggle('togglePopRegPw', 'popRegPassword');
 
-  // Submit Login WBS Affiliate
   if (popupLoginForm) {
     popupLoginForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -7493,7 +7992,6 @@ window.toggleFaq = function(headerEl) {
     });
   }
 
-  // Submit Daftar WBS Affiliate
   if (popupRegisterForm) {
     popupRegisterForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -7546,7 +8044,7 @@ const BONUS_RATES = {
 const MAX_GENERATION = 3;
 const TOTAL_BONUS_RATE = 0.30; // 20% + 5% + 5% = 30%
 
-const STORAGE_KEY = 'webspro_affiliate_digital_v5';
+const STORAGE_KEY = 'webspro_affiliate_digital_v6';
 
 // Konfigurasi Paket Jasa Web Development
 const WEB_DEV_PACKAGES = {
@@ -7958,6 +8456,8 @@ function getInitialState() {
       id: 'AFF-001',
       username: 'ismail',
       password: '123',
+      nik: '3174011205950001',
+      address: 'Jl. Kemang Raya No. 18, Jakarta Selatan',
       fullName: 'Ismail Marzuki',
       email: 'ismail.agency@gmail.com',
       whatsapp: '0812-8899-7766',
@@ -10729,7 +11229,7 @@ Silakan login ke portal resmi WEBSPRO AFFILIATE DIGITAL untuk melihat katalog pr
 
 
 // ============================================================================
-// UNIFIED VIEW SWITCHER (LANDING <-> MEMBER PORTAL)
+// UNIFIED VIEW SWITCHER & NEW MEMBER FEATURES
 // ============================================================================
 window.websproShowLanding = function() {
   const landingCss = document.getElementById('landing-core-styles');
@@ -10757,6 +11257,7 @@ window.websproShowMemberPortal = function() {
   if (loginView) loginView.style.display = 'none';
   if (appLayout) appLayout.classList.add('active');
   if (typeof renderAll === 'function') renderAll();
+  if (typeof renderPromoTools === 'function') renderPromoTools();
   window.scrollTo({ top: 0, behavior: 'instant' });
 };
 
@@ -10792,6 +11293,8 @@ window.websproAffiliateRegister = function(data) {
     email: email,
     phone: phone,
     city: city || '-',
+    nik: '-',
+    address: city || '-',
     uplineId: appState.profile.id,
     uplineName: `${appState.profile.fullName} (@${appState.profile.username})`,
     productId: '',
@@ -10811,6 +11314,341 @@ window.websproAffiliateRegister = function(data) {
   showToast(`Pendaftaran berhasil! Selamat datang, <strong>${name}</strong> (@${username}).`);
   return { ok: true };
 };
+
+// ALAT PROMOSI DIGITAL (OTOMATIS)
+const PROMO_DESIGNS = [
+  {
+    id: 'promo-web-umkm',
+    cat: 'web',
+    badge: 'WEBSITE BISNIS PROFESIONAL',
+    title: 'Bikin Website Bisnis & Toko Online Mulai Rp 350rb!',
+    desc: 'Desain modern, cepat, SEO-friendly & langsung terhubung ke WhatsApp Order. Cocok untuk UMKM, Company Profile & Toko Online.',
+    grad: ['#0284c7', '#0369a1'],
+    cta: 'Pesan Sekarang via Link Resmi'
+  },
+  {
+    id: 'promo-ads-meta',
+    cat: 'ads',
+    badge: 'JASA IKLAN META, TIKTOK & GOOGLE',
+    title: 'Ledakkan Omzet Bisnis dengan Iklan Tertarget!',
+    desc: 'Tim ahli Webspro kelola Instagram Ads, Facebook Ads, TikTok Ads & Google Ads + konten video promosi siap closing.',
+    grad: ['#0ea5e9', '#056ca5'],
+    cta: 'Konsultasi Iklan Gratis'
+  },
+  {
+    id: 'promo-otomasi',
+    cat: 'auto',
+    badge: 'TOOLS OTOMASI PROSPEK 24/7',
+    title: 'Sistem Follow-Up & Chatbot WhatsApp Otomatis!',
+    desc: 'Tangkap leads otomatis dari iklan & website, balas calon pembeli 24 jam nonstop tanpa ribet.',
+    grad: ['#0369a1', '#0f4c81'],
+    cta: 'Aktifkan Sistem Otomasi'
+  },
+  {
+    id: 'promo-affiliate-join',
+    cat: 'auto',
+    badge: 'PELUANG BISNIS WBS AFFILIATE',
+    title: 'Gabung Mitra WBS Affiliate — Bonus 3 Generasi hingga 30%!',
+    desc: 'Pasarkan layanan Digital Marketing & Web Development laris manis. Komisi cair otomatis 1x24 jam ke rekening Anda.',
+    grad: ['#06b6d4', '#0284c7'],
+    cta: 'Daftar Mitra Sekarang'
+  }
+];
+
+let currentPromoCat = 'all';
+
+function renderPromoTools() {
+  const container = document.getElementById('promoToolsContainer');
+  if (!container || typeof getActiveUserAccount !== 'function') return;
+  const activeAcc = getActiveUserAccount();
+  const refLink = `https://webspro.id/register?ref=${activeAcc.username}`;
+  const items = currentPromoCat === 'all'
+    ? PROMO_DESIGNS
+    : PROMO_DESIGNS.filter(d => d.cat === currentPromoCat);
+
+  container.innerHTML = items.map(item => {
+    const caption = `${item.title}\n\n${item.desc}\n\n📲 Konsultasi / Order: ${activeAcc.whatsapp || '-'}\n🔗 Link Resmi: ${refLink}`;
+    return `
+      <div class="promo-card">
+        <div class="promo-poster" style="background:linear-gradient(135deg, ${item.grad[0]}, ${item.grad[1]});">
+          <div>
+            <span class="promo-poster-badge">${item.badge}</span>
+            <h4>${item.title}</h4>
+            <p>${item.desc}</p>
+          </div>
+          <div class="promo-poster-footer">
+            <span>👤 ${activeAcc.fullName}</span>
+            <span>📲 ${activeAcc.whatsapp || '-'}</span>
+          </div>
+        </div>
+        <div class="promo-body">
+          <div class="promo-caption-box">${caption}</div>
+          <div class="promo-actions">
+            <button type="button" class="btn-primary btn-sm" onclick="sharePromoWA('${item.id}')">Share WhatsApp</button>
+            <button type="button" class="btn-secondary btn-sm" onclick="copyPromoCaption('${item.id}')">Salin Caption</button>
+            <button type="button" class="btn-ghost btn-sm btn-dl-full" onclick="downloadPromoPoster('${item.id}')">⬇️ Download Poster Promosi (PNG)</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+window.sharePromoWA = function(id) {
+  const item = PROMO_DESIGNS.find(d => d.id === id);
+  if (!item) return;
+  const activeAcc = getActiveUserAccount();
+  const refLink = `https://webspro.id/register?ref=${activeAcc.username}`;
+  const text = `${item.title}
+
+${item.desc}
+
+Hubungi saya (${activeAcc.fullName}): ${activeAcc.whatsapp || '-'}
+Link Resmi: ${refLink}`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+};
+
+window.copyPromoCaption = function(id) {
+  const item = PROMO_DESIGNS.find(d => d.id === id);
+  if (!item) return;
+  const activeAcc = getActiveUserAccount();
+  const refLink = `https://webspro.id/register?ref=${activeAcc.username}`;
+  const text = `${item.title}
+
+${item.desc}
+
+📲 Hubungi: ${activeAcc.whatsapp || '-'}
+🔗 Link Resmi: ${refLink}`;
+  navigator.clipboard.writeText(text).then(() => {
+    showToast('Caption & link referral berhasil disalin! Siap ditempel ke sosial media.');
+  });
+};
+
+window.downloadPromoPoster = function(id) {
+  const item = PROMO_DESIGNS.find(d => d.id === id);
+  if (!item) return;
+  const activeAcc = getActiveUserAccount();
+  const refLink = `https://webspro.id/register?ref=${activeAcc.username}`;
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1080;
+  const ctx = canvas.getContext('2d');
+  const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+  grad.addColorStop(0, item.grad[0]);
+  grad.addColorStop(1, item.grad[1]);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1080, 1080);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.16)';
+  ctx.fillRect(72, 90, 560, 54);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 26px sans-serif';
+  ctx.fillText(item.badge, 96, 126);
+
+  ctx.font = 'bold 58px sans-serif';
+  const words = item.title.split(' ');
+  let line = '', y = 240;
+  words.forEach(w => {
+    const test = line + w + ' ';
+    if (ctx.measureText(test).width > 930) {
+      ctx.fillText(line, 72, y);
+      line = w + ' ';
+      y += 74;
+    } else { line = test; }
+  });
+  ctx.fillText(line, 72, y);
+
+  ctx.font = '32px sans-serif';
+  ctx.fillStyle = 'rgba(255,255,255,0.92)';
+  let dLine = '', dy = y + 90;
+  item.desc.split(' ').forEach(w => {
+    const test = dLine + w + ' ';
+    if (ctx.measureText(test).width > 930) {
+      ctx.fillText(dLine, 72, dy);
+      dLine = w + ' ';
+      dy += 46;
+    } else { dLine = test; }
+  });
+  ctx.fillText(dLine, 72, dy);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.15)';
+  ctx.fillRect(72, 830, 936, 175);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 34px sans-serif';
+  ctx.fillText(`Mitra Resmi: ${activeAcc.fullName}`, 104, 892);
+  ctx.font = '28px sans-serif';
+  ctx.fillText(`WhatsApp: ${activeAcc.whatsapp || '-'}`, 104, 938);
+  ctx.fillText(`Daftar: ${refLink}`, 104, 980);
+
+  const link = document.createElement('a');
+  link.download = `${item.id}-${activeAcc.username}.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+  showToast('Poster promosi PNG berhasil diunduh!');
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Sidebar 3-line toggle
+  const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
+  const appLayoutEl = document.getElementById('appLayout');
+  if (sidebarToggleBtn && appLayoutEl) {
+    sidebarToggleBtn.addEventListener('click', () => {
+      const collapsed = appLayoutEl.classList.toggle('sidebar-collapsed');
+      const lbl = sidebarToggleBtn.querySelector('.sidebar-toggle-label');
+      if (lbl) lbl.textContent = collapsed ? 'Besarkan Menu' : 'Kecilkan Menu';
+    });
+  }
+
+  // Collapsed sidebar profile card click opens modal
+  const sidebarProfileCard = document.getElementById('sidebarProfileCard');
+  const btnOpenProfilMember = document.getElementById('btnOpenProfilMember');
+  function openProfilMemberModal() {
+    const activeAcc = getActiveUserAccount();
+    document.getElementById('modalProfHeaderName').textContent = activeAcc.fullName || '-';
+    document.getElementById('modalProfHeaderUser').textContent = `@${activeAcc.username} (${activeAcc.id})`;
+    document.getElementById('modalProfFullName').value = activeAcc.fullName || '';
+    document.getElementById('modalProfNik').value = activeAcc.nik || '3174011205950001';
+    document.getElementById('modalProfPhone').value = activeAcc.whatsapp || '';
+    document.getElementById('modalProfEmail').value = activeAcc.email || '';
+    document.getElementById('modalProfAddress').value = activeAcc.address || activeAcc.city || '';
+    document.getElementById('modalProfHolder').value = activeAcc.accountHolder || activeAcc.fullName || '';
+    document.getElementById('modalProfBank').value = activeAcc.bank || '-';
+    document.getElementById('modalProfRekening').value = activeAcc.rekening || '-';
+    document.getElementById('modalProfOldPw').value = '';
+    document.getElementById('modalProfNewPw').value = '';
+    openModal('modalProfilMember');
+  }
+  if (btnOpenProfilMember) {
+    btnOpenProfilMember.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openProfilMemberModal();
+    });
+  }
+  if (sidebarProfileCard) {
+    sidebarProfileCard.addEventListener('click', () => {
+      if (appLayoutEl && appLayoutEl.classList.contains('sidebar-collapsed')) {
+        openProfilMemberModal();
+      }
+    });
+  }
+
+  // Photo upload inside modalProfilMember (max 1 GB)
+  const modalProfPhotoInput = document.getElementById('modalProfPhotoInput');
+  if (modalProfPhotoInput) {
+    modalProfPhotoInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 1024 * 1024 * 1024) {
+        showToast('Ukuran foto melebihi batas maksimal 1 GB.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const MAX = 300;
+          let w = img.width, h = img.height;
+          if (w > h) { if (w > MAX) { h *= MAX / w; w = MAX; } }
+          else { if (h > MAX) { w *= MAX / h; h = MAX; } }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          const activeAcc = getActiveUserAccount();
+          if (activeAcc.isRoot) {
+            appState.profile.photoDataUrl = dataUrl;
+          } else {
+            const mem = appState.members.find(m => m.id === activeAcc.id);
+            if (mem) mem.photoDataUrl = dataUrl;
+          }
+          saveState();
+          renderProfile();
+          showToast('Foto profil berhasil diperbarui!');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // Submit formProfilMemberModal -> Save + Show Motion Checkmark Success Modal
+  const formProfilMemberModal = document.getElementById('formProfilMemberModal');
+  if (formProfilMemberModal) {
+    formProfilMemberModal.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const activeAcc = getActiveUserAccount();
+      const newPhone = document.getElementById('modalProfPhone').value.trim();
+      const newEmail = document.getElementById('modalProfEmail').value.trim();
+      const newAddress = document.getElementById('modalProfAddress').value.trim();
+      const oldPw = document.getElementById('modalProfOldPw').value.trim();
+      const newPw = document.getElementById('modalProfNewPw').value.trim();
+
+      if (oldPw || newPw) {
+        if (!oldPw || !newPw) {
+          showToast('Isi Password Lama dan Password Baru untuk mengubah password.');
+          return;
+        }
+        if (oldPw !== activeAcc.password) {
+          showToast('Password lama tidak sesuai.');
+          return;
+        }
+      }
+
+      if (activeAcc.isRoot) {
+        appState.profile.whatsapp = newPhone;
+        appState.profile.email = newEmail;
+        appState.profile.address = newAddress;
+        if (newPw) appState.profile.password = newPw;
+      } else {
+        const mem = appState.members.find(m => m.id === activeAcc.id);
+        if (mem) {
+          mem.phone = newPhone;
+          mem.email = newEmail;
+          mem.address = newAddress;
+          if (newPw) mem.password = newPw;
+        }
+      }
+      saveState();
+      renderAll();
+      renderPromoTools();
+      closeModal('modalProfilMember');
+
+      // Re-trigger SVG checkmark motion animation
+      const wrap = document.getElementById('motionCheckWrap');
+      if (wrap) {
+        const clone = wrap.cloneNode(true);
+        wrap.parentNode.replaceChild(clone, wrap);
+      }
+      openModal('modalProfileSuccess');
+    });
+  }
+
+  // Eye icon toggles for all .js-toggle-pw buttons
+  document.querySelectorAll('.js-toggle-pw').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const inp = document.getElementById(btn.getAttribute('data-target'));
+      if (!inp) return;
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      const eo = btn.querySelector('.eye-open');
+      const ec = btn.querySelector('.eye-closed');
+      if (eo) eo.style.display = show ? 'none' : 'block';
+      if (ec) ec.style.display = show ? 'block' : 'none';
+    });
+  });
+
+  // Promo filter tabs
+  document.querySelectorAll('#promoFilterTabs .gen-tab-btn').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('#promoFilterTabs .gen-tab-btn').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      currentPromoCat = tab.getAttribute('data-pcat') || 'all';
+      renderPromoTools();
+    });
+  });
+
+  renderPromoTools();
+});
 
 </script>
 
