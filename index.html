@@ -6272,10 +6272,7 @@ html, body, #websproMemberView, #appLayout, .main-wrapper {
           <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line><path d="M16 14h2"></path></svg>
           <span class="nav-label">Rekapan Bonus</span>
         </button>
-        <button type="button" class="nav-item" data-target="sec-profile" data-tip-title="Profil WBS Affiliate" data-tip-desc="Keamanan kredensial, link referral &amp; pengaturan akun" aria-label="Profil WBS Affiliate">
-          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-          <span class="nav-label">Profil WBS Affiliate</span>
-        </button>
+
       </nav>
 
       <!-- Logout -->
@@ -6492,6 +6489,14 @@ html, body, #websproMemberView, #appLayout, .main-wrapper {
               </div>
             </div>
             <p class="catalog-hint">💡 Setiap desain &amp; caption di bawah ini sudah otomatis menyematkan Nama, WhatsApp, dan Link Referral Anda. Klik <strong>Share WhatsApp</strong>, <strong>Salin Caption</strong>, atau <strong>Download Poster PNG</strong>.</p>
+            <div style="margin-top:16px;padding:14px 16px;background:var(--blue-50);border:1.5px solid var(--blue-200);border-radius:14px;">
+              <label class="form-label" for="promoReferralLinkInput" style="margin-bottom:8px;">Link Pendaftaran Referral Anda:</label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <input type="text" id="promoReferralLinkInput" class="form-input form-input-plain" readonly value="https://cuandigitalonline.com/ismail" style="flex:1;min-width:220px;font-weight:700;color:var(--blue-700);" />
+                <button type="button" class="btn-secondary" onclick="copyReferralLink()" style="white-space:nowrap;">Salin Link</button>
+              </div>
+              <p style="font-size:0.78rem;color:var(--slate-500);line-height:1.5;margin:8px 0 0;">Setiap calon Sales Affiliate yang mendaftar melalui link ini akan otomatis terdaftar sebagai tim <strong>Generasi 1</strong> Anda.</p>
+            </div>
           </div>
 
           <div id="promoToolsContainer" class="promo-grid"></div>
@@ -7286,55 +7291,66 @@ html, body, #websproMemberView, #appLayout, .main-wrapper {
               </div>
 
               <form id="profileUpdateForm">
-                
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
                   <div class="form-group">
                     <label class="form-label" for="profId">ID Sales Affiliate (Terkunci)</label>
-                    <input type="text" id="profId" class="form-input form-input-plain" readonly style="background: var(--slate-100); color: var(--slate-500); font-family: monospace;" />
+                    <input type="text" id="profId" class="form-input form-input-plain" readonly style="background: var(--slate-100); color: var(--slate-500); font-family: monospace; cursor: not-allowed;" />
                   </div>
                   <div class="form-group">
                     <label class="form-label" for="profUsername">Username Login (Terkunci)</label>
-                    <input type="text" id="profUsername" class="form-input form-input-plain" readonly style="background: var(--slate-100); color: var(--slate-500); font-family: monospace;" />
+                    <input type="text" id="profUsername" class="form-input form-input-plain" readonly style="background: var(--slate-100); color: var(--slate-500); font-family: monospace; cursor: not-allowed;" />
                   </div>
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label" for="profFullName">Nama Lengkap</label>
-                  <input type="text" id="profFullName" class="form-input form-input-plain" required />
                 </div>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
                   <div class="form-group">
-                    <label class="form-label" for="profEmail">Alamat Email Terdaftar</label>
-                    <input type="email" id="profEmail" class="form-input form-input-plain" readonly style="background: var(--slate-100); color: var(--slate-500);" />
+                    <label class="form-label" for="profFullName">Profil Nama Terkunci sesuai KTP</label>
+                    <input type="text" id="profFullName" class="form-input form-input-plain" readonly style="background: var(--slate-100); color: var(--slate-500); cursor: not-allowed;" />
+                    <small style="color: var(--slate-500); font-size: 0.72rem;">(Kartu Tanda Penduduk) ketika daftar</small>
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="profPhone">Nomor WhatsApp / HP</label>
+                    <label class="form-label" for="profNik">Nomor NIK</label>
+                    <input type="text" id="profNik" class="form-input form-input-plain" readonly style="background: var(--slate-100); color: var(--slate-500); font-family: monospace; cursor: not-allowed;" />
+                    <small style="color: var(--slate-500); font-size: 0.72rem;">(Terkunci) ketika daftar</small>
+                  </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                  <div class="form-group">
+                    <label class="form-label" for="profPhone">Nomor Whatsapp</label>
                     <input type="text" id="profPhone" class="form-input form-input-plain" required />
                   </div>
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label" for="profCity">Kota Domisili</label>
-                  <input type="text" id="profCity" class="form-input form-input-plain" required />
-                </div>
-
-                <hr style="border: none; border-top: 1.5px solid var(--blue-100); margin: 20px 0;" />
-                <h4 style="margin: 0 0 14px; font-size: 0.98rem; color: var(--blue-900);">Informasi Rekening Bank Pencairan Bonus:</h4>
-
-                <div class="form-group">
-                  <label class="form-label" for="profBank">Nama Bank</label>
-                  <input type="text" id="profBank" class="form-input form-input-plain" placeholder="Contoh: Bank Central Asia (BCA)" required />
-                </div>
-
-                <div style="display: grid; grid-template-columns: 1.2fr 1.8fr; gap: 14px;">
                   <div class="form-group">
-                    <label class="form-label" for="profRekening">Nomor Rekening</label>
-                    <input type="text" id="profRekening" class="form-input form-input-plain" placeholder="Contoh: 7410892341" required />
+                    <label class="form-label" for="profEmail">Email</label>
+                    <input type="email" id="profEmail" class="form-input form-input-plain" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="profCity">Alamat Lengkap</label>
+                  <textarea id="profCity" class="form-input form-input-plain" rows="2" placeholder="Masukkan alamat lengkap Anda" required></textarea>
+                </div>
+
+                <hr style="border: none; border-top: 1.5px solid var(--blue-100); margin: 20px 0 14px;" />
+                <h4 style="margin: 0 0 4px; font-size: 1rem; color: var(--blue-900);">Data Nomor Rekening Bonus</h4>
+                <p style="margin: 0 0 14px; font-size: 0.8rem; color: var(--slate-500);">Data rekening untuk pembayaran bonus penjualan secara otomatis (1x24 jam)</p>
+
+                <div class="form-group">
+                  <label class="form-label" for="profHolder">Nama Pemilik Rekening</label>
+                  <input type="text" id="profHolder" class="form-input form-input-plain" readonly style="background: var(--slate-100); color: var(--slate-500); cursor: not-allowed;" />
+                  <small style="color: var(--slate-500); font-size: 0.72rem;">(Terkunci) di isi ketika daftar</small>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                  <div class="form-group">
+                    <label class="form-label" for="profBank">Nama Bank</label>
+                    <input type="text" id="profBank" class="form-input form-input-plain" readonly style="background: var(--slate-100); color: var(--slate-500); cursor: not-allowed;" />
+                    <small style="color: var(--slate-500); font-size: 0.72rem;">(Terkunci) di isi ketika daftar</small>
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="profHolder">Nama Pemilik Rekening</label>
-                    <input type="text" id="profHolder" class="form-input form-input-plain" placeholder="Sesuai buku tabungan" required />
+                    <label class="form-label" for="profRekening">Nomor Rekening</label>
+                    <input type="text" id="profRekening" class="form-input form-input-plain" readonly style="background: var(--slate-100); color: var(--slate-500); font-family: monospace; cursor: not-allowed;" />
+                    <small style="color: var(--slate-500); font-size: 0.72rem;">(Terkunci) di isi ketika daftar</small>
                   </div>
                 </div>
 
@@ -7344,7 +7360,6 @@ html, body, #websproMemberView, #appLayout, .main-wrapper {
                     <polyline points="20 6 9 17 4 12"></polyline>
                   </svg>
                 </button>
-
               </form>
             </div>
 
@@ -7386,7 +7401,7 @@ html, body, #websproMemberView, #appLayout, .main-wrapper {
                 <div class="form-group">
                   <label class="form-label">Link Pendaftaran Referral Anda:</label>
                   <div style="display: flex; gap: 8px;">
-                    <input type="text" id="referralLinkInput" class="form-input form-input-plain" readonly value="https://webspro.id/register?ref=ismail" style="font-weight: 700; color: var(--blue-700);" />
+                    <input type="text" id="referralLinkInput" class="form-input form-input-plain" readonly value="https://cuandigitalonline.com/ismail" style="font-weight: 700; color: var(--blue-700);" />
                     <button type="button" class="btn-secondary" onclick="copyReferralLink()" style="white-space: nowrap;">
                       Salin Link
                     </button>
@@ -10076,14 +10091,19 @@ function renderProfileUI() {
   setVal('profUsername', activeAcc.username);
   setVal('profEmail', activeAcc.email);
   setVal('profPhone', activeAcc.whatsapp);
-  setVal('profCity', activeAcc.city);
+  setVal('profNik', activeAcc.nik || '3174011205950001');
+  setVal('profCity', activeAcc.address || activeAcc.city);
   setVal('profBank', activeAcc.bank);
   setVal('profRekening', activeAcc.rekening);
   setVal('profHolder', activeAcc.accountHolder || activeAcc.fullName);
 
   const refInput = document.getElementById('referralLinkInput');
   if (refInput) {
-    refInput.value = `${window.location.origin}${window.location.pathname}?ref=${activeAcc.username}`;
+    refInput.value = `https://cuandigitalonline.com/${activeAcc.username}`;
+  }
+  const promoRefInput = document.getElementById('promoReferralLinkInput');
+  if (promoRefInput) {
+    promoRefInput.value = `https://cuandigitalonline.com/${activeAcc.username}`;
   }
 }
 
@@ -11019,6 +11039,7 @@ Silakan login ke portal resmi WEBSPRO AFFILIATE DIGITAL untuk melihat katalog pr
 
       const fullName = document.getElementById('profFullName').value.trim();
       const phone = document.getElementById('profPhone').value.trim();
+      const emailVal = document.getElementById('profEmail').value.trim();
       const city = document.getElementById('profCity').value.trim();
       const bank = document.getElementById('profBank').value.trim();
       const rekening = document.getElementById('profRekening').value.trim();
@@ -11027,7 +11048,9 @@ Silakan login ke portal resmi WEBSPRO AFFILIATE DIGITAL untuk melihat katalog pr
       if (activeAcc.isRoot) {
         appState.profile.fullName = fullName;
         appState.profile.whatsapp = phone;
+        appState.profile.email = emailVal;
         appState.profile.city = city;
+        appState.profile.address = city;
         appState.profile.bank = bank;
         appState.profile.rekening = rekening;
         appState.profile.accountHolder = holder;
@@ -11036,7 +11059,9 @@ Silakan login ke portal resmi WEBSPRO AFFILIATE DIGITAL untuk melihat katalog pr
         if (mem) {
           mem.name = fullName;
           mem.phone = phone;
+          mem.email = emailVal;
           mem.city = city;
+          mem.address = city;
           mem.bank = bank;
           mem.rekening = rekening;
           mem.accountHolder = holder;
@@ -11045,7 +11070,9 @@ Silakan login ke portal resmi WEBSPRO AFFILIATE DIGITAL untuk melihat katalog pr
 
       saveState();
       renderAll();
-      showToast('Data Profil & Rekening Bank berhasil diperbarui.');
+      const wrap = document.getElementById('motionCheckWrap');
+      if (wrap) { const clone = wrap.cloneNode(true); wrap.parentNode.replaceChild(clone, wrap); }
+      openModal('modalProfileSuccess');
     });
   }
 
@@ -11361,7 +11388,7 @@ function renderPromoTools() {
   const container = document.getElementById('promoToolsContainer');
   if (!container || typeof getActiveUserAccount !== 'function') return;
   const activeAcc = getActiveUserAccount();
-  const refLink = `https://webspro.id/register?ref=${activeAcc.username}`;
+  const refLink = `https://cuandigitalonline.com/${activeAcc.username}`;
   const items = currentPromoCat === 'all'
     ? PROMO_DESIGNS
     : PROMO_DESIGNS.filter(d => d.cat === currentPromoCat);
@@ -11398,7 +11425,7 @@ window.sharePromoWA = function(id) {
   const item = PROMO_DESIGNS.find(d => d.id === id);
   if (!item) return;
   const activeAcc = getActiveUserAccount();
-  const refLink = `https://webspro.id/register?ref=${activeAcc.username}`;
+  const refLink = `https://cuandigitalonline.com/${activeAcc.username}`;
   const text = `${item.title}
 
 ${item.desc}
@@ -11412,7 +11439,7 @@ window.copyPromoCaption = function(id) {
   const item = PROMO_DESIGNS.find(d => d.id === id);
   if (!item) return;
   const activeAcc = getActiveUserAccount();
-  const refLink = `https://webspro.id/register?ref=${activeAcc.username}`;
+  const refLink = `https://cuandigitalonline.com/${activeAcc.username}`;
   const text = `${item.title}
 
 ${item.desc}
@@ -11428,7 +11455,7 @@ window.downloadPromoPoster = function(id) {
   const item = PROMO_DESIGNS.find(d => d.id === id);
   if (!item) return;
   const activeAcc = getActiveUserAccount();
-  const refLink = `https://webspro.id/register?ref=${activeAcc.username}`;
+  const refLink = `https://cuandigitalonline.com/${activeAcc.username}`;
   const canvas = document.createElement('canvas');
   canvas.width = 1080;
   canvas.height = 1080;
@@ -11521,13 +11548,13 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnOpenProfilMember) {
     btnOpenProfilMember.addEventListener('click', (e) => {
       e.stopPropagation();
-      openProfilMemberModal();
+      switchSection('sec-profile');
     });
   }
   if (sidebarProfileCard) {
     sidebarProfileCard.addEventListener('click', () => {
       if (appLayoutEl && appLayoutEl.classList.contains('sidebar-collapsed')) {
-        openProfilMemberModal();
+        switchSection('sec-profile');
       }
     });
   }
