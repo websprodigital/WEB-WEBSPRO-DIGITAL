@@ -639,20 +639,49 @@
 
   /* ---------- PORTOFOLIO WEBSITE SECTION ---------- */
   .port-filter-wrap{
-    display:flex;justify-content:center;align-items:center;gap:12px;
-    margin-bottom:32px;flex-wrap:wrap;
+    display:flex;justify-content:center;align-items:center;
+    margin-bottom:32px;position:relative;z-index:30;
   }
-  .port-select{
-    width:100%;max-width:420px;padding:13px 42px 13px 18px;
-    border-radius:14px;border:2px solid var(--sky-200);
-    background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%230284c7' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 14px center;
-    appearance:none;-webkit-appearance:none;
-    font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);
-    box-shadow:var(--shadow-sm);cursor:pointer;outline:none;transition:all .2s ease;
+  .port-dropdown{position:relative;width:100%;max-width:340px}
+  .port-dropdown-trigger{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:13px 20px;border-radius:999px;border:2px solid var(--sky-200);
+    background:#fff;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);
+    box-shadow:var(--shadow-sm);cursor:pointer;transition:all .2s ease;text-align:left;
   }
-  .port-select:focus,.port-select:hover{
+  .port-dropdown-trigger:hover,.port-dropdown.open .port-dropdown-trigger{
     border-color:var(--sky-500);box-shadow:0 0 0 4px rgba(14,165,233,.12);
   }
+  .port-dropdown-trigger svg{width:18px;height:18px;color:var(--sky-600);transition:transform .2s;flex-shrink:0}
+  .port-dropdown.open .port-dropdown-trigger svg{transform:rotate(180deg)}
+  .port-dropdown-menu{
+    position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(-6px);
+    width:100%;max-width:320px;max-height:330px;overflow-y:auto;
+    padding:12px;border-radius:22px;
+    background:linear-gradient(145deg,#38bdf8 0%,#0284c7 55%,#0369a1 100%);
+    box-shadow:0 22px 55px rgba(2,132,199,.34);
+    display:flex;flex-direction:column;gap:8px;
+    opacity:0;visibility:hidden;pointer-events:none;
+    transition:all .22s cubic-bezier(.2,.8,.2,1);z-index:120;
+  }
+  .port-dropdown.open .port-dropdown-menu{
+    opacity:1;visibility:visible;pointer-events:auto;
+    transform:translateX(-50%) translateY(0);
+  }
+  .port-dropdown-menu::-webkit-scrollbar{width:5px}
+  .port-dropdown-menu::-webkit-scrollbar-thumb{background:rgba(255,255,255,.4);border-radius:99px}
+  .port-pill-opt{
+    width:100%;padding:11px 18px;border-radius:999px;border:none;
+    background:rgba(255,255,255,.92);color:var(--ink);
+    font-family:inherit;font-size:13.5px;font-weight:700;text-align:left;
+    cursor:pointer;transition:all .18s ease;flex-shrink:0;
+  }
+  .port-pill-opt:hover{background:#fff;transform:translateX(2px)}
+  .port-pill-opt.active{
+    background:#fff;color:var(--sky-600);
+    box-shadow:0 4px 14px rgba(12,74,110,.22);
+  }
+
   .port-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
   .port-grid.grid-cat-6{grid-template-columns:repeat(3,1fr);gap:22px}
   .port-card{
@@ -678,52 +707,17 @@
   .port-thumb h4{font-size:14.5px;font-weight:700;color:#fff;margin:0;line-height:1.35}
   .port-body{padding:12px;display:flex;flex-direction:column;gap:10px;flex:1}
   .port-live-preview{
-    height:165px;border-radius:11px;border:1px solid var(--sky-200);
-    background:#f8fafc;overflow:hidden;position:relative;
-    box-shadow:inset 0 0 0 1px rgba(14,165,233,.06);
+    height:150px;border-radius:11px;border:1px solid var(--sky-200);
+    background:#f0f9ff;overflow:hidden;position:relative;
   }
-  .port-preview-scroll{
-    display:flex;flex-direction:column;will-change:transform;
-    animation:portAutoScroll 9s ease-in-out infinite alternate;
+  .port-live-iframe{
+    width:1280px;height:880px;border:none;pointer-events:none;
+    transform-origin:top left;transform:scale(0.17);display:block;background:#fff;
   }
-  .port-live-preview:hover .port-preview-scroll{animation-play-state:paused}
-  @keyframes portAutoScroll{
-    0%,12%{transform:translateY(0)}
-    88%,100%{transform:translateY(calc(-100% + 165px))}
-  }
-  .pp-nav{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:6px 9px;background:#fff;border-bottom:1px solid #e2e8f0;
-    font-size:8.5px;font-weight:700;color:var(--ink);
-  }
-  .pp-nav-links{display:flex;gap:5px;color:var(--muted);font-weight:600;font-size:7.5px}
-  .pp-hero{
-    padding:12px 10px;color:#fff;
-    background:linear-gradient(135deg,#0284c7 0%,#0ea5e9 100%);
-  }
-  .pp-hero-tag{
-    display:inline-block;background:rgba(255,255,255,.22);padding:2px 6px;
-    border-radius:99px;font-size:7px;font-weight:700;margin-bottom:4px;
-  }
-  .pp-hero h5{margin:0 0 4px;font-size:10.5px;font-weight:800;line-height:1.25;color:#fff}
-  .pp-hero p{margin:0 0 7px;font-size:8px;line-height:1.35;color:rgba(255,255,255,.92)}
-  .pp-hero-btn{
-    display:inline-block;background:#fff;color:var(--sky-700);
-    padding:3px 8px;border-radius:5px;font-size:7.5px;font-weight:800;
-  }
-  .pp-section{padding:9px 10px;background:#fff}
-  .pp-sec-title{font-size:8.5px;font-weight:800;color:var(--ink);margin-bottom:6px}
-  .pp-mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-  .pp-mini-box{
-    background:var(--sky-50);border:1px solid var(--sky-100);border-radius:6px;
-    padding:6px;font-size:7.5px;color:var(--ink-2);font-weight:600;line-height:1.3;
-  }
-  .pp-mini-box strong{display:block;color:var(--sky-700);font-size:8px;margin-bottom:2px}
-  .pp-footer-strip{
-    padding:8px 10px;background:#0f172a;color:#cbd5e1;
-    font-size:7.5px;text-align:center;font-weight:600;
-  }
-  .port-card .js-lihat-website{padding:10px 12px;font-size:13px;border-radius:10px}
+  .port-grid.grid-cat-6 .port-live-iframe{transform:scale(0.27)}
+  .port-card .js-lihat-website{padding:10px 12px;font-size:13px;border-radius:10px;margin-top:auto}
+
+  /* Preview Modal + Windows/Mobile Switcher */
   .ws-modal-preview{
     max-width:1140px;width:96%;height:88vh;padding:0;
     display:flex;flex-direction:column;overflow:hidden;
@@ -733,15 +727,40 @@
     padding:12px 18px;background:var(--sky-50);border-bottom:1.5px solid var(--sky-100);
     flex-wrap:wrap;
   }
-  .ws-preview-left{display:flex;align-items:center;gap:10px;min-width:0}
+  .ws-preview-left{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
   .ws-preview-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:var(--ink)}
   .ws-preview-url{
     background:#fff;border:1px solid var(--sky-200);border-radius:8px;
     padding:5px 12px;font-size:12.5px;font-weight:600;color:var(--sky-700);
   }
+  .ws-preview-devices{
+    display:inline-flex;align-items:center;gap:4px;
+    background:#fff;border:1px solid var(--sky-200);border-radius:10px;padding:3px;
+  }
+  .ws-device-btn{
+    display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:8px;
+    border:none;background:transparent;color:var(--muted);font-family:inherit;
+    font-size:12.5px;font-weight:700;cursor:pointer;transition:all .18s;
+  }
+  .ws-device-btn:hover{color:var(--sky-600);background:var(--sky-50)}
+  .ws-device-btn.active{background:var(--grad);color:#fff;box-shadow:0 4px 10px rgba(14,165,233,.28)}
+  .ws-device-btn svg{width:16px;height:16px}
   .ws-preview-actions{display:flex;align-items:center;gap:8px}
-  .ws-preview-frame-wrap{position:relative;flex:1;background:#fff;width:100%;height:100%}
-  .ws-preview-frame{width:100%;height:100%;border:none;display:block}
+  .ws-preview-frame-wrap{
+    position:relative;flex:1;background:#e2e8f0;width:100%;height:100%;
+    display:flex;justify-content:center;align-items:stretch;overflow:hidden;
+    transition:padding .25s ease;
+  }
+  .ws-preview-frame-wrap.mobile-mode{padding:16px}
+  .ws-preview-frame{
+    width:100%;height:100%;border:none;display:block;background:#fff;
+    transition:width .28s ease,border-radius .28s ease,box-shadow .28s ease;
+  }
+  .ws-preview-frame-wrap.mobile-mode .ws-preview-frame{
+    width:390px;max-width:100%;height:100%;
+    border-radius:26px;border:10px solid #0f172a;
+    box-shadow:0 20px 50px rgba(15,23,42,.28);
+  }
   @media(max-width:1024px){
     .port-grid{grid-template-columns:repeat(3,1fr)}
     .port-grid.grid-cat-6{grid-template-columns:repeat(3,1fr)}
@@ -753,13 +772,11 @@
     .port-cat-pill{font-size:9.5px;padding:2px 7px}
     .port-thumb h4{font-size:12.5px}
     .port-body{padding:10px;gap:8px}
-    .port-live-preview{height:145px}
-    @keyframes portAutoScroll{
-      0%,12%{transform:translateY(0)}
-      88%,100%{transform:translateY(calc(-100% + 145px))}
-    }
+    .port-live-preview{height:115px}
+    .port-live-iframe,.port-grid.grid-cat-6 .port-live-iframe{transform:scale(0.135)}
     .port-card .js-lihat-website{padding:9px 10px;font-size:12px}
     .ws-modal-preview{height:90vh;width:98%}
+    .ws-preview-url{display:none}
   }
 
   @media(max-width:768px){
@@ -5720,19 +5737,25 @@ html, body, #websproMemberView, #appLayout, .main-wrapper {
     </div>
 
     <div class="port-filter-wrap reveal">
-      <select id="portCategorySelect" class="port-select" aria-label="Pilih Jenis Website">
-        <option value="all">Semua Jenis Website</option>
-        <option value="Website Properti">Website Properti</option>
-        <option value="Website Beverage Makanan">Website Beverage Makanan</option>
-        <option value="Website Beverage Minuman">Website Beverage Minuman</option>
-        <option value="Website System Reseller">Website System Reseller</option>
-        <option value="Website Membership">Website Membership</option>
-        <option value="Website Multilevel Marketing">Website Multilevel Marketing</option>
-        <option value="Website Otomotif">Website Otomotif</option>
-        <option value="Website Organisasi">Website Organisasi</option>
-        <option value="Website Klinik & Rumah sakit">Website Klinik & Rumah sakit</option>
-        <option value="Website Workshop">Website Workshop</option>
-      </select>
+      <div class="port-dropdown" id="portCustomDropdown">
+        <button type="button" class="port-dropdown-trigger" id="portDropdownTrigger" aria-haspopup="listbox" aria-expanded="false">
+          <span id="portDropdownLabel">Semua Jenis Website</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="port-dropdown-menu" id="portDropdownMenu" role="listbox">
+          <button type="button" class="port-pill-opt active" data-pfilter="all">Semua Jenis Website</button>
+          <button type="button" class="port-pill-opt" data-pfilter="Website Properti">Website Properti</button>
+          <button type="button" class="port-pill-opt" data-pfilter="Website Beverage Makanan">Website Beverage Makanan</button>
+          <button type="button" class="port-pill-opt" data-pfilter="Website Beverage Minuman">Website Beverage Minuman</button>
+          <button type="button" class="port-pill-opt" data-pfilter="Website System Reseller">Website System Reseller</button>
+          <button type="button" class="port-pill-opt" data-pfilter="Website Membership">Website Membership</button>
+          <button type="button" class="port-pill-opt" data-pfilter="Website Multilevel Marketing">Website Multilevel Marketing</button>
+          <button type="button" class="port-pill-opt" data-pfilter="Website Otomotif">Website Otomotif</button>
+          <button type="button" class="port-pill-opt" data-pfilter="Website Organisasi">Website Organisasi</button>
+          <button type="button" class="port-pill-opt" data-pfilter="Website Klinik & Rumah sakit">Website Klinik & Rumah sakit</button>
+          <button type="button" class="port-pill-opt" data-pfilter="Website Workshop">Website Workshop</button>
+        </div>
+      </div>
     </div>
 
     <div class="port-grid reveal" id="portfolioGrid"></div>
@@ -6175,6 +6198,16 @@ html, body, #websproMemberView, #appLayout, .main-wrapper {
       <div class="ws-preview-left">
         <span class="ws-preview-title" id="portfolioPreviewTitle">Preview Website</span>
         <span class="ws-preview-url" id="portfolioPreviewUrlLabel">https://cuandigitalonline.com</span>
+      </div>
+      <div class="ws-preview-devices" role="group" aria-label="Mode Tampilan Preview">
+        <button type="button" class="ws-device-btn active" id="btnPreviewDesktop" title="Tampilan Windows / Desktop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span>Windows</span>
+        </button>
+        <button type="button" class="ws-device-btn" id="btnPreviewMobile" title="Tampilan Mobile / Handphone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <span>Mobile</span>
+        </button>
       </div>
       <div class="ws-preview-actions">
         <a href="https://cuandigitalonline.com" id="portfolioPreviewExtLink" target="_blank" rel="noopener" class="btn btn-ghost" style="padding:7px 14px;font-size:13px;">Buka Tab Baru ↗</a>
@@ -8010,41 +8043,54 @@ window.toggleFaq = function(headerEl) {
 
   // ---------- PORTOFOLIO WEBSITE DROPDOWN & PREVIEW POPUP ----------
   const PORTFOLIO_CATALOG = [
-    { cat: 'Website Properti', title: 'Portal Properti & Perumahan', brand: 'GrahaProperti', heroTitle: 'Hunian Modern Impian Keluarga', heroSub: 'Cluster strategis bebas banjir dengan cicilan KPR ringan.', cta: 'Cek Unit & KPR', f1: 'Simulasi KPR', f2: 'Galeri 360°', f3: 'Promo DP 0%', f4: 'Survei Lokasi', accent: 'linear-gradient(135deg,#0284c7,#0369a1)' },
-    { cat: 'Website Beverage Makanan', title: 'Website Kuliner & Resto', brand: 'DapurNusantara', heroTitle: 'Sajian Kuliner Spesial Setiap Hari', heroSub: 'Pesan menu favorit, paket catering & reservasi meja instan.', cta: 'Pesan Menu', f1: 'Menu Favorit', f2: 'Paket Catering', f3: 'Booking Meja', f4: 'Promo Hemat', accent: 'linear-gradient(135deg,#ea580c,#f59e0b)' },
-    { cat: 'Website Beverage Minuman', title: 'Brand Minuman & Franchise', brand: 'SegarMatcha', heroTitle: 'Minuman Kekinian & Peluang Kemitraan', heroSub: 'Varian rasa premium dengan sistem franchise menguntungkan.', cta: 'Info Franchise', f1: 'Varian Rasa', f2: 'Paket Usaha', f3: 'Lokasi Outlet', f4: 'Order Cepat', accent: 'linear-gradient(135deg,#059669,#10b981)' },
-    { cat: 'Website System Reseller', title: 'Sistem Reseller & Agen', brand: 'ResellerPro', heroTitle: 'Platform Reseller & Agen Terpadu', heroSub: 'Kelola stok, rekap order & komisi agen otomatis real-time.', cta: 'Gabung Agen', f1: 'Katalog Stok', f2: 'Komisi Otomatis', f3: 'Laporan Tim', f4: 'Cair 1x24 Jam', accent: 'linear-gradient(135deg,#0ea5e9,#0284c7)' },
-    { cat: 'Website Membership', title: 'Portal Membership & Kelas', brand: 'AkademiDigital', heroTitle: 'Akses Kelas & Konten Eksklusif', heroSub: 'Sistem login member, modul video & sertifikat digital otomatis.', cta: 'Daftar Member', f1: 'Video Materi', f2: 'E-Sertifikat', f3: 'Forum Diskusi', f4: 'Akses 24 Jam', accent: 'linear-gradient(135deg,#4f46e5,#6366f1)' },
-    { cat: 'Website Multilevel Marketing', title: 'Sistem Jaringan MLM', brand: 'NetBonus3G', heroTitle: 'Sistem Jaringan Affiliate & MLM 3 Generasi', heroSub: 'Genealogy tree real-time, bonus sponsor & e-wallet otomatis.', cta: 'Lihat Jaringan', f1: 'Pohon Jaringan', f2: 'Bonus 3 Gen', f3: 'Withdraw Cepat', f4: 'Alat Promosi', accent: 'linear-gradient(135deg,#0369a1,#0ea5e9)' },
-    { cat: 'Website Otomotif', title: 'Showroom & Dealer Otomotif', brand: 'AutoPrima', heroTitle: 'Showroom Mobil & Motor Terpercaya', heroSub: 'Katalog unit terbaru, simulasi kredit & jadwal test drive.', cta: 'Booking Test Drive', f1: 'Katalog Unit', f2: 'Hitung Kredit', f3: 'Trade-In', f4: 'Booking Servis', accent: 'linear-gradient(135deg,#1e293b,#334155)' },
-    { cat: 'Website Organisasi', title: 'Portal Resmi Organisasi', brand: 'KomunitasID', heroTitle: 'Portal Informasi & Anggota Organisasi', heroSub: 'Publikasi program kerja, berita kegiatan & registrasi anggota.', cta: 'Gabung Anggota', f1: 'Profil Resmi', f2: 'Agenda Acara', f3: 'Berita & Galeri', f4: 'Kartu Anggota', accent: 'linear-gradient(135deg,#0d9488,#14b8a6)' },
-    { cat: 'Website Klinik & Rumah sakit', title: 'Sistem Klinik & Rumah Sakit', brand: 'MedikaCare', heroTitle: 'Layanan Kesehatan & Pendaftaran Online', heroSub: 'Cek jadwal dokter spesialis & antrean poli tanpa menunggu.', cta: 'Daftar Pasien', f1: 'Jadwal Dokter', f2: 'Daftar Poli', f3: 'Layanan IGD', f4: 'Konsultasi', accent: 'linear-gradient(135deg,#0284c7,#06b6d4)' },
-    { cat: 'Website Workshop', title: 'Website Workshop & Pelatihan', brand: 'SkillCraft', heroTitle: 'Pelatihan Praktis & Workshop Bersertifikat', heroSub: 'Jadwal sesi kelas, profil mentor ahli & pendaftaran tiket online.', cta: 'Daftar Kelas', f1: 'Jadwal Sesi', f2: 'Profil Mentor', f3: 'Materi Praktik', f4: 'E-Tiket Instan', accent: 'linear-gradient(135deg,#7c3aed,#8b5cf6)' }
-  ];
-
-  const CATEGORY_SUBTITLES = [
-    'Edisi Premium',
-    'Versi Landing Page',
-    'Versi Katalog Lengkap',
-    'Integrasi WhatsApp',
-    'Versi Company Profile',
-    'Versi Custom Pro'
+    { cat: 'Website Properti', title: 'Portal Properti & Perumahan', url: 'https://cuandigitalonline.com' },
+    { cat: 'Website Beverage Makanan', title: 'Website Kuliner & Resto', url: 'https://cuandigitalonline.com' },
+    { cat: 'Website Beverage Minuman', title: 'Brand Minuman & Franchise', url: 'https://cuandigitalonline.com' },
+    { cat: 'Website System Reseller', title: 'Sistem Reseller & Agen', url: 'https://cuandigitalonline.com' },
+    { cat: 'Website Membership', title: 'Portal Membership & Kelas', url: 'https://cuandigitalonline.com' },
+    { cat: 'Website Multilevel Marketing', title: 'Sistem Jaringan MLM', url: 'https://cuandigitalonline.com' },
+    { cat: 'Website Otomotif', title: 'Showroom & Dealer Otomotif', url: 'https://cuandigitalonline.com' },
+    { cat: 'Website Organisasi', title: 'Portal Resmi Organisasi', url: 'https://cuandigitalonline.com' },
+    { cat: 'Website Klinik & Rumah sakit', title: 'Sistem Klinik & Rumah Sakit', url: 'https://cuandigitalonline.com' },
+    { cat: 'Website Workshop', title: 'Website Workshop & Pelatihan', url: 'https://cuandigitalonline.com' }
   ];
 
   const portGrid = document.getElementById('portfolioGrid');
-  const portCategorySelect = document.getElementById('portCategorySelect');
+  const portCustomDropdown = document.getElementById('portCustomDropdown');
+  const portDropdownTrigger = document.getElementById('portDropdownTrigger');
+  const portDropdownLabel = document.getElementById('portDropdownLabel');
+  const portDropdownMenu = document.getElementById('portDropdownMenu');
   const portfolioPreviewModal = document.getElementById('portfolioPreviewModal');
   const portfolioPreviewFrame = document.getElementById('portfolioPreviewFrame');
+  const portfolioPreviewFrameWrap = portfolioPreviewModal ? portfolioPreviewModal.querySelector('.ws-preview-frame-wrap') : null;
   const portfolioPreviewTitle = document.getElementById('portfolioPreviewTitle');
   const portfolioPreviewUrlLabel = document.getElementById('portfolioPreviewUrlLabel');
   const portfolioPreviewExtLink = document.getElementById('portfolioPreviewExtLink');
+  const btnPreviewDesktop = document.getElementById('btnPreviewDesktop');
+  const btnPreviewMobile = document.getElementById('btnPreviewMobile');
   const closePortfolioPreviewBtn = document.getElementById('closePortfolioPreviewModal');
+
+  function setPreviewDeviceMode(mode) {
+    if (!portfolioPreviewFrameWrap) return;
+    if (mode === 'mobile') {
+      portfolioPreviewFrameWrap.classList.add('mobile-mode');
+      if (btnPreviewMobile) btnPreviewMobile.classList.add('active');
+      if (btnPreviewDesktop) btnPreviewDesktop.classList.remove('active');
+    } else {
+      portfolioPreviewFrameWrap.classList.remove('mobile-mode');
+      if (btnPreviewDesktop) btnPreviewDesktop.classList.add('active');
+      if (btnPreviewMobile) btnPreviewMobile.classList.remove('active');
+    }
+  }
+  if (btnPreviewDesktop) btnPreviewDesktop.addEventListener('click', () => setPreviewDeviceMode('desktop'));
+  if (btnPreviewMobile) btnPreviewMobile.addEventListener('click', () => setPreviewDeviceMode('mobile'));
 
   function openPortfolioPreview(url, title) {
     if (!portfolioPreviewModal || !portfolioPreviewFrame) return;
     if (portfolioPreviewTitle) portfolioPreviewTitle.textContent = title || 'Preview Website';
     if (portfolioPreviewUrlLabel) portfolioPreviewUrlLabel.textContent = url;
     if (portfolioPreviewExtLink) portfolioPreviewExtLink.href = url;
+    setPreviewDeviceMode('desktop');
     portfolioPreviewFrame.src = url;
     portfolioPreviewModal.classList.add('open');
     portfolioPreviewModal.setAttribute('aria-hidden', 'false');
@@ -8065,10 +8111,10 @@ window.toggleFaq = function(headerEl) {
     } else {
       portGrid.classList.add('grid-cat-6');
       const base = PORTFOLIO_CATALOG.find(i => i.cat === filterCat) || PORTFOLIO_CATALOG[0];
-      itemsToRender = CATEGORY_SUBTITLES.map((sub, idx) => ({
-        ...base,
+      itemsToRender = Array.from({ length: 6 }, (_, idx) => ({
+        cat: base.cat,
         title: `${base.title} #${idx + 1}`,
-        heroTitle: `${base.heroTitle} (${sub})`
+        url: base.url
       }));
     }
 
@@ -8077,39 +8123,16 @@ window.toggleFaq = function(headerEl) {
         <div class="port-thumb">
           <div class="port-browser-bar">
             <span class="port-dot"></span><span class="port-dot"></span><span class="port-dot"></span>
-            <span style="margin-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.brand}.id</span>
+            <span style="margin-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.url}</span>
           </div>
           <span class="port-cat-pill">${item.cat}</span>
           <h4>${item.title}</h4>
         </div>
         <div class="port-body">
-          <div class="port-live-preview" aria-label="Preview tampilan halaman depan ${item.title}">
-            <div class="port-preview-scroll">
-              <div class="pp-nav">
-                <span>⚡ ${item.brand}</span>
-                <div class="pp-nav-links">
-                  <span>Beranda</span><span>Layanan</span><span>Kontak</span>
-                </div>
-              </div>
-              <div class="pp-hero" style="background:${item.accent}">
-                <span class="pp-hero-tag">${item.cat}</span>
-                <h5>${item.heroTitle}</h5>
-                <p>${item.heroSub}</p>
-                <span class="pp-hero-btn">${item.cta} →</span>
-              </div>
-              <div class="pp-section">
-                <div class="pp-sec-title">Fitur Unggulan Halaman Depan</div>
-                <div class="pp-mini-grid">
-                  <div class="pp-mini-box"><strong>✓ ${item.f1}</strong>Siap pakai &amp; responsif</div>
-                  <div class="pp-mini-box"><strong>✓ ${item.f2}</strong>Tampilan modern</div>
-                  <div class="pp-mini-box"><strong>✓ ${item.f3}</strong>Akses cepat</div>
-                  <div class="pp-mini-box"><strong>✓ ${item.f4}</strong>Terhubung WhatsApp</div>
-                </div>
-              </div>
-              <div class="pp-footer-strip">© ${item.brand} • Powered by Webspro Digital</div>
-            </div>
+          <div class="port-live-preview" aria-label="Tampilan header ${item.url}">
+            <iframe class="port-live-iframe" src="${item.url}" loading="lazy" scrolling="no" tabindex="-1" title="Header ${item.title}"></iframe>
           </div>
-          <button type="button" class="btn btn-primary js-lihat-website" data-url="https://cuandigitalonline.com" data-title="${item.cat} — ${item.title}" style="width:100%">
+          <button type="button" class="btn btn-primary js-lihat-website" data-url="${item.url}" data-title="${item.cat} — ${item.title}" style="width:100%">
             Lihat Website
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           </button>
@@ -8125,9 +8148,29 @@ window.toggleFaq = function(headerEl) {
   }
 
   renderPortfolioCards('all');
-  if (portCategorySelect) {
-    portCategorySelect.addEventListener('change', (e) => {
-      renderPortfolioCards(e.target.value);
+
+  if (portCustomDropdown && portDropdownTrigger && portDropdownMenu) {
+    portDropdownTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = portCustomDropdown.classList.toggle('open');
+      portDropdownTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    portDropdownMenu.querySelectorAll('.port-pill-opt').forEach(opt => {
+      opt.addEventListener('click', () => {
+        portDropdownMenu.querySelectorAll('.port-pill-opt').forEach(o => o.classList.remove('active'));
+        opt.classList.add('active');
+        const val = opt.getAttribute('data-pfilter') || 'all';
+        if (portDropdownLabel) portDropdownLabel.textContent = opt.textContent.trim();
+        portCustomDropdown.classList.remove('open');
+        portDropdownTrigger.setAttribute('aria-expanded', 'false');
+        renderPortfolioCards(val);
+      });
+    });
+    document.addEventListener('click', (e) => {
+      if (!portCustomDropdown.contains(e.target)) {
+        portCustomDropdown.classList.remove('open');
+        portDropdownTrigger.setAttribute('aria-expanded', 'false');
+      }
     });
   }
 
