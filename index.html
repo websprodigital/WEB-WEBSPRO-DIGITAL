@@ -638,36 +638,52 @@
   .ws-alert-error.show{display:block}
 
   /* ---------- PORTOFOLIO WEBSITE SECTION ---------- */
-  .port-tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:34px}
-  .port-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .port-filter-wrap{
+    display:flex;justify-content:center;align-items:center;gap:12px;
+    margin-bottom:32px;flex-wrap:wrap;
+  }
+  .port-select{
+    width:100%;max-width:420px;padding:13px 42px 13px 18px;
+    border-radius:14px;border:2px solid var(--sky-200);
+    background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%230284c7' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 14px center;
+    appearance:none;-webkit-appearance:none;
+    font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);
+    box-shadow:var(--shadow-sm);cursor:pointer;outline:none;transition:all .2s ease;
+  }
+  .port-select:focus,.port-select:hover{
+    border-color:var(--sky-500);box-shadow:0 0 0 4px rgba(14,165,233,.12);
+  }
+  .port-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .port-grid.grid-cat-6{grid-template-columns:repeat(3,1fr);gap:22px}
   .port-card{
-    background:#fff;border-radius:18px;border:1px solid var(--sky-100);
+    background:#fff;border-radius:16px;border:1px solid var(--sky-100);
     box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column;
     transition:all .3s ease;
   }
   .port-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--sky-300)}
   .port-thumb{
-    padding:18px 20px;color:#fff;position:relative;
+    padding:14px 15px;color:#fff;position:relative;
     background:linear-gradient(135deg,#0ea5e9 0%,#0284c7 55%,#0369a1 100%);
   }
   .port-browser-bar{
-    display:flex;align-items:center;gap:6px;margin-bottom:14px;
-    background:rgba(255,255,255,.16);padding:6px 10px;border-radius:8px;font-size:11.5px;
-    color:rgba(255,255,255,.95);font-weight:600;
+    display:flex;align-items:center;gap:5px;margin-bottom:10px;
+    background:rgba(255,255,255,.16);padding:5px 8px;border-radius:7px;font-size:10.5px;
+    color:rgba(255,255,255,.95);font-weight:600;overflow:hidden;
   }
-  .port-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.65);display:inline-block}
+  .port-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.65);display:inline-block;flex-shrink:0}
   .port-cat-pill{
     display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);
-    padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:700;margin-bottom:8px;
+    padding:3px 9px;border-radius:99px;font-size:10.5px;font-weight:700;margin-bottom:7px;
   }
-  .port-thumb h4{font-size:17px;font-weight:700;color:#fff;margin:0;line-height:1.35}
-  .port-body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
-  .port-body p{font-size:13.5px;color:var(--muted);line-height:1.55;margin:0;flex:1}
+  .port-thumb h4{font-size:14.5px;font-weight:700;color:#fff;margin:0;line-height:1.35}
+  .port-body{padding:14px 15px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .port-body p{font-size:12.5px;color:var(--muted);line-height:1.45;margin:0;flex:1}
   .port-domain{
-    font-size:12.5px;font-weight:700;color:var(--sky-700);background:var(--sky-50);
-    border:1px solid var(--sky-100);padding:7px 11px;border-radius:9px;
-    display:flex;align-items:center;gap:6px;word-break:break-all;
+    font-size:11px;font-weight:700;color:var(--sky-700);background:var(--sky-50);
+    border:1px solid var(--sky-100);padding:6px 9px;border-radius:8px;
+    display:flex;align-items:center;gap:5px;word-break:break-all;
   }
+  .port-card .js-lihat-website{padding:10px 12px;font-size:13px;border-radius:10px}
   .ws-modal-preview{
     max-width:1140px;width:96%;height:88vh;padding:0;
     display:flex;flex-direction:column;overflow:hidden;
@@ -686,9 +702,20 @@
   .ws-preview-actions{display:flex;align-items:center;gap:8px}
   .ws-preview-frame-wrap{position:relative;flex:1;background:#fff;width:100%;height:100%}
   .ws-preview-frame{width:100%;height:100%;border:none;display:block}
-  @media(max-width:1024px){.port-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:1024px){
+    .port-grid{grid-template-columns:repeat(3,1fr)}
+    .port-grid.grid-cat-6{grid-template-columns:repeat(3,1fr)}
+  }
   @media(max-width:768px){
-    .port-grid{grid-template-columns:1fr}
+    .port-grid,.port-grid.grid-cat-6{grid-template-columns:repeat(2,1fr) !important;gap:10px}
+    .port-thumb{padding:11px 11px}
+    .port-browser-bar{font-size:9.5px;padding:4px 6px;margin-bottom:8px}
+    .port-cat-pill{font-size:9.5px;padding:2px 7px}
+    .port-thumb h4{font-size:12.5px}
+    .port-body{padding:11px 11px;gap:8px}
+    .port-body p{font-size:11.5px}
+    .port-domain{font-size:10px;padding:5px 7px}
+    .port-card .js-lihat-website{padding:9px 10px;font-size:12px}
     .ws-modal-preview{height:90vh;width:98%}
   }
 
@@ -5646,205 +5673,26 @@ html, body, #websproMemberView, #appLayout, .main-wrapper {
     <div class="section-head reveal">
       <span class="eyebrow"><span class="dot"></span> Portofolio Website</span>
       <h2 class="section-title">Contoh Website yang <span class="grad-text">Telah Kami Kerjakan</span></h2>
-      <p class="section-sub">Pilih kategori website di bawah ini dan klik <strong>Lihat Website</strong> untuk mencoba langsung tampilan serta menu-menu websitenya.</p>
+      <p class="section-sub">Pilih jenis website pada dropdown di bawah ini dan klik <strong>Lihat Website</strong> untuk mencoba langsung tampilannya.</p>
     </div>
 
-    <div class="port-tabs reveal" id="portTabsWrap">
-      <button type="button" class="tab-btn active" data-pfilter="all">Semua</button>
-      <button type="button" class="tab-btn" data-pfilter="Website Properti">Website Properti</button>
-      <button type="button" class="tab-btn" data-pfilter="Website Beverage Makanan">Website Beverage Makanan</button>
-      <button type="button" class="tab-btn" data-pfilter="Website Beverage Minuman">Website Beverage Minuman</button>
-      <button type="button" class="tab-btn" data-pfilter="Website System Reseller">Website System Reseller</button>
-      <button type="button" class="tab-btn" data-pfilter="Website Membership">Website Membership</button>
-      <button type="button" class="tab-btn" data-pfilter="Website Multilevel Marketing">Website Multilevel Marketing</button>
-      <button type="button" class="tab-btn" data-pfilter="Website Otomotif">Website Otomotif</button>
-      <button type="button" class="tab-btn" data-pfilter="Website Organisasi">Website Organisasi</button>
-      <button type="button" class="tab-btn" data-pfilter="Website Klinik & Rumah sakit">Website Klinik & Rumah sakit</button>
-      <button type="button" class="tab-btn" data-pfilter="Website Workshop">Website Workshop</button>
+    <div class="port-filter-wrap reveal">
+      <select id="portCategorySelect" class="port-select" aria-label="Pilih Jenis Website">
+        <option value="all">Semua Jenis Website</option>
+        <option value="Website Properti">Website Properti</option>
+        <option value="Website Beverage Makanan">Website Beverage Makanan</option>
+        <option value="Website Beverage Minuman">Website Beverage Minuman</option>
+        <option value="Website System Reseller">Website System Reseller</option>
+        <option value="Website Membership">Website Membership</option>
+        <option value="Website Multilevel Marketing">Website Multilevel Marketing</option>
+        <option value="Website Otomotif">Website Otomotif</option>
+        <option value="Website Organisasi">Website Organisasi</option>
+        <option value="Website Klinik & Rumah sakit">Website Klinik & Rumah sakit</option>
+        <option value="Website Workshop">Website Workshop</option>
+      </select>
     </div>
 
-    <div class="port-grid reveal" id="portfolioGrid">
-      <div class="port-card" data-pcat="Website Properti">
-        <div class="port-thumb">
-          <div class="port-browser-bar">
-            <span class="port-dot"></span><span class="port-dot"></span><span class="port-dot"></span>
-            <span style="margin-left:6px;opacity:.95">https://cuandigitalonline.com</span>
-          </div>
-          <span class="port-cat-pill">Website Properti</span>
-          <h4>Portal Properti & Perumahan Modern</h4>
-        </div>
-        <div class="port-body">
-          <p>Listing rumah, simulasi KPR, galeri unit 360°, dan tombol survei lokasi langsung ke WhatsApp marketing.</p>
-          <div class="port-domain">🌐 https://cuandigitalonline.com</div>
-          <button type="button" class="btn btn-primary js-lihat-website" data-url="https://cuandigitalonline.com" data-title="Website Properti — Portal Properti & Perumahan Modern" style="width:100%">
-            Lihat Website
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="port-card" data-pcat="Website Beverage Makanan">
-        <div class="port-thumb">
-          <div class="port-browser-bar">
-            <span class="port-dot"></span><span class="port-dot"></span><span class="port-dot"></span>
-            <span style="margin-left:6px;opacity:.95">https://cuandigitalonline.com</span>
-          </div>
-          <span class="port-cat-pill">Website Beverage Makanan</span>
-          <h4>Website Kuliner & Resto Digital</h4>
-        </div>
-        <div class="port-body">
-          <p>Menu makanan interaktif, paket katering, pemesanan meja, dan integrasi order WhatsApp instan.</p>
-          <div class="port-domain">🌐 https://cuandigitalonline.com</div>
-          <button type="button" class="btn btn-primary js-lihat-website" data-url="https://cuandigitalonline.com" data-title="Website Beverage Makanan — Website Kuliner & Resto Digital" style="width:100%">
-            Lihat Website
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="port-card" data-pcat="Website Beverage Minuman">
-        <div class="port-thumb">
-          <div class="port-browser-bar">
-            <span class="port-dot"></span><span class="port-dot"></span><span class="port-dot"></span>
-            <span style="margin-left:6px;opacity:.95">https://cuandigitalonline.com</span>
-          </div>
-          <span class="port-cat-pill">Website Beverage Minuman</span>
-          <h4>Brand Minuman Kekinian & Franchise</h4>
-        </div>
-        <div class="port-body">
-          <p>Katalog varian minuman, info kemitraan franchise, lokasi outlet, dan form order cepat.</p>
-          <div class="port-domain">🌐 https://cuandigitalonline.com</div>
-          <button type="button" class="btn btn-primary js-lihat-website" data-url="https://cuandigitalonline.com" data-title="Website Beverage Minuman — Brand Minuman Kekinian & Franchise" style="width:100%">
-            Lihat Website
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="port-card" data-pcat="Website System Reseller">
-        <div class="port-thumb">
-          <div class="port-browser-bar">
-            <span class="port-dot"></span><span class="port-dot"></span><span class="port-dot"></span>
-            <span style="margin-left:6px;opacity:.95">https://cuandigitalonline.com</span>
-          </div>
-          <span class="port-cat-pill">Website System Reseller</span>
-          <h4>Sistem Reseller & Agen Terintegrasi</h4>
-        </div>
-        <div class="port-body">
-          <p>Dashboard agen, perhitungan komisi otomatis, katalog stok produk, dan rekap penjualan tim.</p>
-          <div class="port-domain">🌐 https://cuandigitalonline.com</div>
-          <button type="button" class="btn btn-primary js-lihat-website" data-url="https://cuandigitalonline.com" data-title="Website System Reseller — Sistem Reseller & Agen Terintegrasi" style="width:100%">
-            Lihat Website
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="port-card" data-pcat="Website Membership">
-        <div class="port-thumb">
-          <div class="port-browser-bar">
-            <span class="port-dot"></span><span class="port-dot"></span><span class="port-dot"></span>
-            <span style="margin-left:6px;opacity:.95">https://cuandigitalonline.com</span>
-          </div>
-          <span class="port-cat-pill">Website Membership</span>
-          <h4>Portal Membership & Kelas Online</h4>
-        </div>
-        <div class="port-body">
-          <p>Area login member eksklusif, akses materi premium, manajemen langganan, dan sertifikat digital.</p>
-          <div class="port-domain">🌐 https://cuandigitalonline.com</div>
-          <button type="button" class="btn btn-primary js-lihat-website" data-url="https://cuandigitalonline.com" data-title="Website Membership — Portal Membership & Kelas Online" style="width:100%">
-            Lihat Website
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="port-card" data-pcat="Website Multilevel Marketing">
-        <div class="port-thumb">
-          <div class="port-browser-bar">
-            <span class="port-dot"></span><span class="port-dot"></span><span class="port-dot"></span>
-            <span style="margin-left:6px;opacity:.95">https://cuandigitalonline.com</span>
-          </div>
-          <span class="port-cat-pill">Website Multilevel Marketing</span>
-          <h4>Sistem Jaringan MLM 3+ Generasi</h4>
-        </div>
-        <div class="port-body">
-          <p>Bagan pohon jaringan (genealogy tree), bonus sponsor & generasi otomatis, serta e-wallet member.</p>
-          <div class="port-domain">🌐 https://cuandigitalonline.com</div>
-          <button type="button" class="btn btn-primary js-lihat-website" data-url="https://cuandigitalonline.com" data-title="Website Multilevel Marketing — Sistem Jaringan MLM 3+ Generasi" style="width:100%">
-            Lihat Website
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="port-card" data-pcat="Website Otomotif">
-        <div class="port-thumb">
-          <div class="port-browser-bar">
-            <span class="port-dot"></span><span class="port-dot"></span><span class="port-dot"></span>
-            <span style="margin-left:6px;opacity:.95">https://cuandigitalonline.com</span>
-          </div>
-          <span class="port-cat-pill">Website Otomotif</span>
-          <h4>Showroom & Dealer Otomotif Online</h4>
-        </div>
-        <div class="port-body">
-          <p>Katalog mobil/motor terbaru, kalkulator kredit/cicilan, jadwal test drive, dan booking servis.</p>
-          <div class="port-domain">🌐 https://cuandigitalonline.com</div>
-          <button type="button" class="btn btn-primary js-lihat-website" data-url="https://cuandigitalonline.com" data-title="Website Otomotif — Showroom & Dealer Otomotif Online" style="width:100%">
-            Lihat Website
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="port-card" data-pcat="Website Organisasi">
-        <div class="port-thumb">
-          <div class="port-browser-bar">
-            <span class="port-dot"></span><span class="port-dot"></span><span class="port-dot"></span>
-            <span style="margin-left:6px;opacity:.95">https://cuandigitalonline.com</span>
-          </div>
-          <span class="port-cat-pill">Website Organisasi</span>
-          <h4>Portal Resmi Organisasi & Komunitas</h4>
-        </div>
-        <div class="port-body">
-          <p>Profil organisasi, berita kegiatan, pendaftaran anggota baru, serta dokumentasi program kerja.</p>
-          <div class="port-domain">🌐 https://cuandigitalonline.com</div>
-          <button type="button" class="btn btn-primary js-lihat-website" data-url="https://cuandigitalonline.com" data-title="Website Organisasi — Portal Resmi Organisasi & Komunitas" style="width:100%">
-            Lihat Website
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="port-card" data-pcat="Website Klinik & Rumah sakit">
-        <div class="port-thumb">
-          <div class="port-browser-bar">
-            <span class="port-dot"></span><span class="port-dot"></span><span class="port-dot"></span>
-            <span style="margin-left:6px;opacity:.95">https://cuandigitalonline.com</span>
-          </div>
-          <span class="port-cat-pill">Website Klinik & Rumah sakit</span>
-          <h4>Sistem Informasi Klinik & Rumah Sakit</h4>
-        </div>
-        <div class="port-body">
-          <p>Jadwal dokter real-time, pendaftaran pasien online, layanan poli unggulan, dan konsultasi cepat.</p>
-          <div class="port-domain">🌐 https://cuandigitalonline.com</div>
-          <button type="button" class="btn btn-primary js-lihat-website" data-url="https://cuandigitalonline.com" data-title="Website Klinik & Rumah sakit — Sistem Informasi Klinik & Rumah Sakit" style="width:100%">
-            Lihat Website
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="port-card" data-pcat="Website Workshop">
-        <div class="port-thumb">
-          <div class="port-browser-bar">
-            <span class="port-dot"></span><span class="port-dot"></span><span class="port-dot"></span>
-            <span style="margin-left:6px;opacity:.95">https://cuandigitalonline.com</span>
-          </div>
-          <span class="port-cat-pill">Website Workshop</span>
-          <h4>Website Pelatihan, Bengkel & Workshop</h4>
-        </div>
-        <div class="port-body">
-          <p>Pendaftaran peserta workshop, jadwal sesi kelas, profil mentor, dan sistem tiket otomatis.</p>
-          <div class="port-domain">🌐 https://cuandigitalonline.com</div>
-          <button type="button" class="btn btn-primary js-lihat-website" data-url="https://cuandigitalonline.com" data-title="Website Workshop — Website Pelatihan, Bengkel & Workshop" style="width:100%">
-            Lihat Website
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </button>
-        </div>
-      </div>
-    </div>
+    <div class="port-grid reveal" id="portfolioGrid"></div>
   </div>
 </section>
 
@@ -8117,24 +7965,31 @@ window.toggleFaq = function(headerEl) {
   });
 
 
-  // ---------- PORTOFOLIO WEBSITE FILTER & PREVIEW POPUP ----------
-  const portTabBtns = document.querySelectorAll('#portTabsWrap .tab-btn');
-  const portCards = document.querySelectorAll('#portfolioGrid .port-card');
-  portTabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      portTabBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const filter = btn.getAttribute('data-pfilter');
-      portCards.forEach(card => {
-        if (filter === 'all' || card.getAttribute('data-pcat') === filter) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    });
-  });
+  // ---------- PORTOFOLIO WEBSITE DROPDOWN & PREVIEW POPUP ----------
+  const PORTFOLIO_CATALOG = [
+    { cat: 'Website Properti', title: 'Portal Properti & Perumahan', desc: 'Listing rumah, simulasi KPR, galeri unit, dan tombol survei WhatsApp.' },
+    { cat: 'Website Beverage Makanan', title: 'Website Kuliner & Resto', desc: 'Menu makanan interaktif, paket katering, dan integrasi order WhatsApp.' },
+    { cat: 'Website Beverage Minuman', title: 'Brand Minuman & Franchise', desc: 'Katalog varian minuman, info kemitraan franchise, dan form order cepat.' },
+    { cat: 'Website System Reseller', title: 'Sistem Reseller & Agen', desc: 'Dashboard agen, perhitungan komisi otomatis, dan rekap penjualan tim.' },
+    { cat: 'Website Membership', title: 'Portal Membership & Kelas', desc: 'Area login member eksklusif, akses materi premium, dan sertifikat digital.' },
+    { cat: 'Website Multilevel Marketing', title: 'Sistem Jaringan MLM', desc: 'Bagan pohon jaringan 3+ generasi, bonus otomatis, dan e-wallet member.' },
+    { cat: 'Website Otomotif', title: 'Showroom & Dealer Otomotif', desc: 'Katalog mobil/motor, kalkulator cicilan, dan booking test drive/servis.' },
+    { cat: 'Website Organisasi', title: 'Portal Resmi Organisasi', desc: 'Profil organisasi, berita kegiatan, dan pendaftaran anggota baru online.' },
+    { cat: 'Website Klinik & Rumah sakit', title: 'Sistem Klinik & Rumah Sakit', desc: 'Jadwal dokter real-time, pendaftaran pasien online, dan layanan poli.' },
+    { cat: 'Website Workshop', title: 'Website Workshop & Pelatihan', desc: 'Pendaftaran peserta workshop, jadwal kelas, dan sistem tiket otomatis.' }
+  ];
 
+  const CATEGORY_SUBTITLES = [
+    'Desain Modern & Responsif',
+    'Landing Page Konversi Tinggi',
+    'Katalog & Integrasi WhatsApp',
+    'Dashboard Admin & Laporan',
+    'Optimasi SEO & Kecepatan',
+    'Custom Fitur Siap Pakai'
+  ];
+
+  const portGrid = document.getElementById('portfolioGrid');
+  const portCategorySelect = document.getElementById('portCategorySelect');
   const portfolioPreviewModal = document.getElementById('portfolioPreviewModal');
   const portfolioPreviewFrame = document.getElementById('portfolioPreviewFrame');
   const portfolioPreviewTitle = document.getElementById('portfolioPreviewTitle');
@@ -8158,13 +8013,57 @@ window.toggleFaq = function(headerEl) {
     if (portfolioPreviewFrame) portfolioPreviewFrame.src = 'about:blank';
   }
 
-  document.querySelectorAll('.js-lihat-website').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const url = btn.getAttribute('data-url') || 'https://cuandigitalonline.com';
-      const title = btn.getAttribute('data-title') || 'Contoh Website';
-      openPortfolioPreview(url, title);
+  function renderPortfolioCards(filterCat) {
+    if (!portGrid) return;
+    let itemsToRender = [];
+    if (!filterCat || filterCat === 'all') {
+      portGrid.classList.remove('grid-cat-6');
+      itemsToRender = PORTFOLIO_CATALOG.slice(0, 10);
+    } else {
+      portGrid.classList.add('grid-cat-6');
+      const base = PORTFOLIO_CATALOG.find(i => i.cat === filterCat) || PORTFOLIO_CATALOG[0];
+      itemsToRender = CATEGORY_SUBTITLES.map((sub, idx) => ({
+        cat: base.cat,
+        title: `${base.title} #${idx + 1}`,
+        desc: `${sub} — ${base.desc}`
+      }));
+    }
+
+    portGrid.innerHTML = itemsToRender.map(item => `
+      <div class="port-card">
+        <div class="port-thumb">
+          <div class="port-browser-bar">
+            <span class="port-dot"></span><span class="port-dot"></span><span class="port-dot"></span>
+            <span style="margin-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">cuandigitalonline.com</span>
+          </div>
+          <span class="port-cat-pill">${item.cat}</span>
+          <h4>${item.title}</h4>
+        </div>
+        <div class="port-body">
+          <p>${item.desc}</p>
+          <div class="port-domain">🌐 https://cuandigitalonline.com</div>
+          <button type="button" class="btn btn-primary js-lihat-website" data-url="https://cuandigitalonline.com" data-title="${item.cat} — ${item.title}" style="width:100%">
+            Lihat Website
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </button>
+        </div>
+      </div>
+    `).join('');
+
+    portGrid.querySelectorAll('.js-lihat-website').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openPortfolioPreview(btn.getAttribute('data-url') || 'https://cuandigitalonline.com', btn.getAttribute('data-title') || 'Contoh Website');
+      });
     });
-  });
+  }
+
+  renderPortfolioCards('all');
+  if (portCategorySelect) {
+    portCategorySelect.addEventListener('change', (e) => {
+      renderPortfolioCards(e.target.value);
+    });
+  }
+
   if (closePortfolioPreviewBtn) closePortfolioPreviewBtn.addEventListener('click', closePortfolioPreview);
   if (portfolioPreviewModal) {
     portfolioPreviewModal.addEventListener('click', (e) => {
